@@ -1,4 +1,7 @@
 #Mohammad SWAYDAN
+#Hassan Hussein Dit Safadi
+#Colin ghanem
+
 def main():
     print("Hello from titan-rag-agent!")
 
