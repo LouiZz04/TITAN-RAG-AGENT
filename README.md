@@ -2,6 +2,8 @@
 
 VérifDoc est un assistant local de documentation en français. Le groupe travaille sur NetworkX 3.7, dans les modules `networkx.algorithms.shortest_paths` et `networkx.algorithms.flow`. Les sources actives sont décrites dans [data/SOURCES.md](data/SOURCES.md).
 
+Le [manifeste](verifdoc.json) décrit le matériel de développement et les modèles prévus. La génération locale utilisera Qwen3 1,7B avec Ollama, conformément au [plan](plan/livrable-1-plan.pdf).
+
 - [Consignes de contribution v0.1](plan/contributions-v0.1.md)
 - [Plan du groupe](plan/livrable-1-plan.pdf)
 
