@@ -1,4 +1,20 @@
-# Kit du projet binôme VérifDoc
+# VérifDoc · Groupe 4
+
+VérifDoc est un assistant local de documentation en français. Le groupe travaille sur NetworkX 3.7, dans les modules `networkx.algorithms.shortest_paths` et `networkx.algorithms.flow`. Les sources actives sont décrites dans [data/SOURCES.md](data/SOURCES.md).
+
+- [Consignes de contribution v0.1](plan/contributions-v0.1.md)
+- [Plan du groupe](plan/livrable-1-plan.pdf)
+
+Installer la version du projet dans un environnement dédié, puis exécuter le vérificateur du kit.
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python verifier_depot.py .
+```
+
+## Documentation du kit VérifDoc
 
 Un assistant de documentation de bibliothèque Python qui **prouve** ce qu'il affirme : il cite la documentation,
 n'invente pas de fonctions, et vérifie son code en l'exécutant dans un bac à sable. Le sujet complet est dans
