@@ -1,0 +1,48 @@
+{
+  "groupe": 4,
+  "binome": [
+    {
+      "nom": "Colin GHANEM",
+      "emails_git": ["colin.ghanem@gmail.com"],
+      "compte": "LouiZz04"
+    },
+    {
+      "nom": "Mohammad SWAYDAN",
+      "emails_git": ["mohammad.swaydan@ensta.fr"],
+      "compte": "MohammadSWAYDAN"
+    },
+    {
+      "nom": "Hassan HUSSEIN DIT SAFADI",
+      "emails_git": ["hassansafadi200@gmail.com"],
+      "compte": "hassansafadi0"
+    }
+  ],
+  "bibliotheque": "networkx",
+  "version_bibliotheque": "3.7",
+  "modeles": [
+    {
+      "role": "generation",
+      "nom": "qwen3:1.7b",
+      "source": "https://ollama.com/library/qwen3:1.7b",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts",
+      "quantification": "Q4_K_M (principale), Q8_0 (comparaison)"
+    },
+    {
+      "role": "encodeur",
+      "nom": "intfloat/multilingual-e5-small",
+      "source": "https://huggingface.co/intfloat/multilingual-e5-small",
+      "licence": "MIT",
+      "ouverture": "poids ouverts"
+    },
+    {
+      "role": "lora",
+      "nom": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "source": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts ; données et code publiés en partie"
+    }
+  ],
+  "materiel": "Machine de Colin : Arch Linux x86_64 (noyau 7.3.6-arch1-2), Intel Core i7-12700H (14 cœurs physiques, 20 threads), RAM visible de 16 468 049 920 octets (15,34 Gio), Intel Iris Xe Graphics et NVIDIA GeForce RTX 3070 Laptop GPU (8 192 Mio de VRAM mesurés avec nvidia-smi), Python système 3.14.10.",
+  "reproduction": "python scripts/reproduire.py --rapide"
+}
