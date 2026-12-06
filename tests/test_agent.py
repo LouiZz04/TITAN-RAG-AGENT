@@ -1,0 +1,66 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from verifdoc.agent import run_agent
+from verifdoc.search import load_search
+from verifdoc.tools import ToolRouter
+
+
+class ScriptedClient:
+    """Unit-test fixture only. Never reported as a real model run."""
+    model = 'TEST_FIXTURE_NOT_LLM'
+    def __init__(self, responses):
+        self.responses = iter(responses)
+        self.received = []
+    def chat(self, messages, tools):
+        self.received.append(list(messages))
+        return next(self.responses)
+
+
+def call(name, arguments):
+    return {'role': 'assistant', 'content': '', 'tool_calls': [{'function': {'name': name, 'arguments': arguments}}]}
+
+
+class AgentTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = Path(self.temp.name) / 'trace.jsonl'
+        self.backend, _ = load_search('config/recherche-mohammad.json')
+        self.router = ToolRouter(self.backend, None)
+
+    def test_real_search_adapter(self):
+        answer = self.router.call('recherche_documentaire', {'query': 'maximum_flow capacity', 'k': 2})
+        self.assertTrue(answer['ok'], answer)
+        self.assertTrue(all('score' in p for p in answer['result']['passages']))
+
+    def test_roundtrip(self):
+        client = ScriptedClient([call('signature', {'symbole': 'networkx.algorithms.flow.maximum_flow'}),
+                                 {'role': 'assistant', 'content': 'Réponse de test'}])
+        result = run_agent('test', self.router, client, self.path)
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(client.received[1][-1]['role'], 'tool')
+        records = [json.loads(s) for s in self.path.read_text().splitlines()]
+        self.assertEqual([r['event'] for r in records], ['start', 'assistant', 'tool', 'assistant', 'final'])
+        with self.assertRaises(FileExistsError):
+            run_agent('test', self.router, client, self.path)
+
+    def test_step_limit(self):
+        client = ScriptedClient([call('invented', {})] * 2)
+        result = run_agent('test', self.router, client, self.path, max_steps=2)
+        self.assertEqual(result['status'], 'step_limit')
+        self.assertEqual(result['appels'], 2)
+
+    def test_call_limit(self):
+        message = call('invented', {})
+        message['tool_calls'] *= 5
+        result = run_agent('test', self.router, ScriptedClient([message]), self.path, max_calls=2)
+        self.assertEqual(result['status'], 'tool_limit')
+        self.assertEqual(result['appels'], 2)
+
+    def test_invalid_args_and_message(self):
+        client = ScriptedClient([call('signature', '{malformed}'), {'role': 'invalid'}])
+        result = run_agent('test', self.router, client, self.path)
+        self.assertEqual(result['status'], 'error')
+        self.assertIn('Arguments manquants', self.path.read_text())

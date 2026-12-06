@@ -31,3 +31,9 @@ class ToolsTest(unittest.TestCase):
     def test_search_out_of_scope(self):
         self.router.search.search = lambda q, k: [{'id': 'bad', 'symbole': 'os.system', 'texte': 'bad'}]
         self.assertFalse(self.router.call('recherche_documentaire', {'query': 'flow'})['ok'])
+
+    def test_published_schemas_match(self):
+        import json
+        from pathlib import Path
+        from verifdoc.tools import TOOLS
+        self.assertEqual(json.loads(Path('config/outils.json').read_text()), TOOLS)
