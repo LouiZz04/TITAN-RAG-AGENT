@@ -81,3 +81,16 @@ class IsolationTest(unittest.TestCase):
         result = self.box.execute('while True: print("x" * 4000)')
         self.assertEqual(result['status'], 'output_limit', result)
         self.assertLessEqual(len(result['stdout']) + len(result['stderr']), MAX_OUTPUT)
+
+    def test_file_descriptor_limit(self):
+        self.probe('files=[]\ntry:\n for i in range(100): files.append(open("/dev/null"))\nexcept OSError:\n print("verified")\nelse:\n raise AssertionError("descriptor limit absent")')
+
+    def test_scratch_total_limit(self):
+        self.probe('try:\n for i in range(32):\n  with open("/tmp/file"+str(i), "wb") as f: f.write(b"x"*1048576)\nexcept OSError as e:\n assert e.errno == 28\n print("verified")\nelse:\n raise AssertionError("scratch limit absent")')
+
+    def test_hard_limits(self):
+        self.probe('import resource\ntry:\n resource.setrlimit(resource.RLIMIT_AS,(1024**3,1024**3))\nexcept (ValueError,OSError):\n print("verified")\nelse:\n raise AssertionError("hard limit raised")')
+
+    def test_closed_output_still_times_out(self):
+        result=self.box._run('import os,time\nos.close(1)\nos.close(2)\ntime.sleep(10)')
+        self.assertEqual(result['status'],'timeout',result)

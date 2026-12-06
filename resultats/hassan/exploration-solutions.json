@@ -1,0 +1,62 @@
+[
+  {
+    "tid": "T11",
+    "kind": "exploration_not_personal_tests",
+    "example": "G=nx.path_graph(4)\nprint(distances_limitees(G,0,2))",
+    "result": {
+      "stdout": "{0: 0, 1: 1, 2: 2}\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1014
+    }
+  },
+  {
+    "tid": "T12",
+    "kind": "exploration_not_personal_tests",
+    "example": "G=nx.DiGraph()\nG.add_edge(\"s\",\"t\",cout=9)\nG.add_edge(\"s\",\"a\",cout=2)\nG.add_edge(\"a\",\"t\",cout=3)\nprint(cout_itineraire(G,\"s\",\"t\"))",
+    "result": {
+      "stdout": "5\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1013
+    }
+  },
+  {
+    "tid": "T13",
+    "kind": "exploration_not_personal_tests",
+    "example": "G=nx.DiGraph()\nG.add_edge(\"s\",\"a\",debit=2)\nG.add_edge(\"a\",\"t\",debit=2)\nG.add_edge(\"s\",\"b\",debit=3)\nG.add_edge(\"b\",\"t\",debit=3)\nprint(coupe_reseau(G,\"s\",\"t\"))",
+    "result": {
+      "stdout": "(5, {'a', 's', 'b'}, {'t'})\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1065
+    }
+  },
+  {
+    "tid": "T14",
+    "kind": "exploration_not_personal_tests",
+    "example": "G=nx.DiGraph()\nG.add_edge(\"A\",\"C\",temps=8)\nG.add_edge(\"B\",\"C\",temps=2)\nprint(distances_depots(G,[\"A\",\"B\"]))",
+    "result": {
+      "stdout": "{'A': 0, 'B': 0, 'C': 2}\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.0996
+    }
+  },
+  {
+    "tid": "T15",
+    "kind": "exploration_not_personal_tests",
+    "example": "G=nx.DiGraph()\nG.add_node(\"s\",demande=-3)\nG.add_node(\"t\",demande=3)\nG.add_edge(\"s\",\"a\",capacite=2,cout=1)\nG.add_edge(\"a\",\"t\",capacite=2,cout=1)\nG.add_edge(\"s\",\"t\",capacite=2,cout=5)\nprint(transport_minimal(G))",
+    "result": {
+      "stdout": "(9, {'s': {'a': 2, 't': 1}, 't': {}, 'a': {'t': 2}})\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.104
+    }
+  }
+]

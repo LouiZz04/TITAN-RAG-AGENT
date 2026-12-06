@@ -1,0 +1,1130 @@
+{
+  "statut": "plan_non_execute",
+  "essais": [
+    {
+      "tid": "T01",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T01",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T01",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T01",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T01",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T02",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T02",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T02",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T02",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T02",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T03",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T03",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T03",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T03",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T03",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T04",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T04",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T04",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T04",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T04",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T05",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T05",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T05",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T05",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T05",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T06",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T06",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T06",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T06",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T06",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T07",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T07",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T07",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T07",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T07",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T08",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T08",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T08",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T08",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T08",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T09",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T09",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T09",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T09",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T09",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T10",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T10",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T10",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T10",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T10",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T11",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T11",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T11",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T11",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T11",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T12",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T12",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T12",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T12",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T12",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T13",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T13",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T13",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T13",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T13",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T14",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T14",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T14",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T14",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T14",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T15",
+      "config": "llm_seul",
+      "essai": 1
+    },
+    {
+      "tid": "T15",
+      "config": "llm_seul",
+      "essai": 2
+    },
+    {
+      "tid": "T15",
+      "config": "llm_seul",
+      "essai": 3
+    },
+    {
+      "tid": "T15",
+      "config": "llm_seul",
+      "essai": 4
+    },
+    {
+      "tid": "T15",
+      "config": "llm_seul",
+      "essai": 5
+    },
+    {
+      "tid": "T01",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T01",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T01",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T01",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T01",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T02",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T02",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T02",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T02",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T02",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T03",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T03",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T03",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T03",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T03",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T04",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T04",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T04",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T04",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T04",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T05",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T05",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T05",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T05",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T05",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T06",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T06",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T06",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T06",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T06",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T07",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T07",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T07",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T07",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T07",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T08",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T08",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T08",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T08",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T08",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T09",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T09",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T09",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T09",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T09",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T10",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T10",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T10",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T10",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T10",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T11",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T11",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T11",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T11",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T11",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T12",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T12",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T12",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T12",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T12",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T13",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T13",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T13",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T13",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T13",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T14",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T14",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T14",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T14",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T14",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T15",
+      "config": "rag_un_coup",
+      "essai": 1
+    },
+    {
+      "tid": "T15",
+      "config": "rag_un_coup",
+      "essai": 2
+    },
+    {
+      "tid": "T15",
+      "config": "rag_un_coup",
+      "essai": 3
+    },
+    {
+      "tid": "T15",
+      "config": "rag_un_coup",
+      "essai": 4
+    },
+    {
+      "tid": "T15",
+      "config": "rag_un_coup",
+      "essai": 5
+    },
+    {
+      "tid": "T01",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T01",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T01",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T01",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T01",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T02",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T02",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T02",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T02",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T02",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T03",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T03",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T03",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T03",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T03",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T04",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T04",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T04",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T04",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T04",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T05",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T05",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T05",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T05",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T05",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T06",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T06",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T06",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T06",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T06",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T07",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T07",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T07",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T07",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T07",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T08",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T08",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T08",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T08",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T08",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T09",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T09",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T09",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T09",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T09",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T10",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T10",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T10",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T10",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T10",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T11",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T11",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T11",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T11",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T11",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T12",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T12",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T12",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T12",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T12",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T13",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T13",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T13",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T13",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T13",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T14",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T14",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T14",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T14",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T14",
+      "config": "agent",
+      "essai": 5
+    },
+    {
+      "tid": "T15",
+      "config": "agent",
+      "essai": 1
+    },
+    {
+      "tid": "T15",
+      "config": "agent",
+      "essai": 2
+    },
+    {
+      "tid": "T15",
+      "config": "agent",
+      "essai": 3
+    },
+    {
+      "tid": "T15",
+      "config": "agent",
+      "essai": 4
+    },
+    {
+      "tid": "T15",
+      "config": "agent",
+      "essai": 5
+    }
+  ]
+}
