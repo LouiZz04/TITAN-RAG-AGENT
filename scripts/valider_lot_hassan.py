@@ -14,8 +14,8 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'plan/contributions/hassan'
 def read(path): return [json.loads(s) for s in path.read_text().splitlines() if s.strip()]
 
-def validate(run_tests=False):
-    report={'structural_errors':[], 'human_pending':[], 'task_runs':[]}
+def validate(run_tests=False, ids=None):
+    report={'structural_errors':[], 'human_pending':[], 'task_runs':[], 'missing_tests':[]}
     qs=read(BASE/'questions.jsonl'); tasks=read(BASE/'taches.jsonl')
     assert [q['id'] for q in qs]==[f'Q{i}' for i in range(28,41)]
     assert Counter(q['type'] for q in qs)==dict(parametre=2,defaut=2,exception=3,comparaison=1,reformulation=2,inexistant=3)
@@ -46,12 +46,25 @@ def validate(run_tests=False):
         solution=(BASE/'solutions'/f"{t['id']}.py").read_text(); compile(solution,t['id'],'exec')
         if not t['tests'].strip() or not t['verifie_par']:
             report['human_pending'].append(t['id'])
-        if run_tests and t['tests'].strip():
+        selected = ids is None or t['id'] in ids
+        if run_tests and selected and not t['tests'].strip():
+            report['missing_tests'].append(t['id'])
+        if run_tests and selected and t['tests'].strip():
             result=Sandbox()._run(solution+'\n'+t['tests'])
             report['task_runs'].append({'tid':t['id'],**result})
     report['lora']={'train':50,'test':10,'symbol_overlap':0,'review':'pending'}
     return report
 
+def exit_status(report):
+    if report['structural_errors'] or any(r['status'] != 'ok' for r in report['task_runs']):
+        return 1
+    return 2 if report.get('missing_tests') else 0
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('--tests',action='store_true'); a=p.parse_args()
-    print(json.dumps(validate(a.tests),ensure_ascii=False,indent=2))
+    p=argparse.ArgumentParser(); p.add_argument('--tests',action='store_true')
+    p.add_argument('--ids', nargs='+', choices=[f'T{i}' for i in range(11,16)])
+    a=p.parse_args()
+    report=validate(a.tests,a.ids)
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+    raise SystemExit(exit_status(report))

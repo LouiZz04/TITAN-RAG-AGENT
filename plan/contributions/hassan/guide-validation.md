@@ -8,6 +8,12 @@ Q28–Q40 respectent la répartition 2 paramètres, 2 défauts, 3 exceptions, 1 
 
 ## Tests à écrire personnellement
 
+Précisions à apporter aux questions, notées à la demande de Hassan après prise de connaissance des propositions (sans validation humaine) :
+
+- **Q32** : préciser que la source et la cible existent toutes les deux dans le graphe ; le cas étudié est l'absence de chemin entre ces deux sommets.
+- **Q37** : préciser que `predecessors` est la table renvoyée par `floyd_warshall_predecessor_and_distance`, et non une table quelconque de prédécesseurs.
+- La validation humaine et la répartition du quota collectif des questions d'origine IA restent en attente. Aucun champ `origine` ou `verifie_par` n'est modifié.
+
 Écrire les assertions dans le champ `tests` de chaque ligne de `taches.jsonl`, avec les imports et la construction du graphe. Le script de validation les exécutera dans le sandbox avec la solution séparée. Ne jamais transmettre tests et solutions au modèle évalué.
 
 | Tâche | Cas à construire et propriété attendue |
@@ -27,3 +33,25 @@ Pour chaque test, modifier temporairement une copie de la solution (mauvais attr
 ## Échéances
 
 Le dépôt de données du vendredi 4 est passé ; aucune date de commit n’est antidatée. Interfaces/isolation : mardi 8. Intégration de la configuration de recherche retenue : jeudi 10 avant 18 h. BM25 de Mohammad est branché ; le choix final E5/RRF reste à mesurer et confirmer. Le banc de 225 essais correspond à 15 tâches × 5 essais × 3 configurations et attend des tâches validées et un serveur local opérationnel.
+
+## Écriture dans des fichiers Python séparés
+
+Les fichiers `tests-a-completer/T11.py` à `T15.py` contiennent uniquement des squelettes assistés par IA, sans assertions personnelles. Compléter les graphes, appels et assertions, puis retirer chaque commentaire `A_COMPLETER` lorsqu'il a été traité. Ne pas recopier la solution et ne pas définir des fonctions de test sans les appeler : le validateur exécute un script Python ordinaire, pas pytest.
+
+L'importeur vérifie la syntaxe, la présence d'au moins une assertion et l'absence de marqueurs incomplets. Ces contrôles ne prouvent ni la qualité des tests ni leur origine humaine. Il ne lance pas le code et ne modifie que `tests`. Les validations et le statut restent inchangés.
+
+Pour une tâche terminée :
+
+```bash
+.venv/bin/python scripts/integrer_tests_hassan.py --ids T11
+.venv/bin/python scripts/integrer_tests_hassan.py --ids T11 --appliquer
+.venv/bin/python scripts/valider_lot_hassan.py --tests --ids T11
+```
+
+La première commande affiche les identifiants dont les tests changeraient sans écrire le JSONL. La deuxième sauvegarde le fichier précédent dans `.cache/sauvegardes-tests/`, puis sérialise le contenu du fichier Python dans `tests`, avec les retours à la ligne et guillemets correctement échappés. Une erreur de préparation n'applique aucune modification. Une nouvelle application peut remplacer les tests précédents, dont une sauvegarde est conservée.
+
+Pour les cinq tâches, omettre `--ids`. Après correction d'un fichier Python, refaire l'aperçu, l'import et l'exécution : le validateur lit le JSONL, pas les squelettes.
+
+Le validateur utilise désormais les codes de sortie suivants : 0 = contrôles demandés réussis, 1 = échec d'un contrôle ou d'une exécution, 2 = au moins un test demandé n'est pas encore écrit. Un code 0 ne représente jamais une validation humaine. Inspecter `task_runs` pour stdout/stderr et `human_pending` pour les relectures encore nécessaires.
+
+Point de contrat à clarifier avant les tests T15 : l'énoncé parle de capacités entières sur les arcs. Si elles sont toutes finies, un flot de coût non borné ne peut pas provenir d'un cycle de capacité infinie. Le cas `NetworkXUnbounded` proposé plus haut nécessite d'autoriser explicitement des capacités absentes (considérées infinies par NetworkX). Ne pas ajouter ce cas aux tests obligatoires avant clarification de cette précondition ; l'énoncé n'a pas été modifié automatiquement.
