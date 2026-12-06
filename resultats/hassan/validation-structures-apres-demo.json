@@ -1,0 +1,30 @@
+{
+  "structural_errors": [],
+  "human_pending": [
+    "Q28",
+    "Q29",
+    "Q30",
+    "Q31",
+    "Q32",
+    "Q33",
+    "Q34",
+    "Q35",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q39",
+    "Q40",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15"
+  ],
+  "task_runs": [],
+  "lora": {
+    "train": 50,
+    "test": 10,
+    "symbol_overlap": 0,
+    "review": "pending"
+  }
+}

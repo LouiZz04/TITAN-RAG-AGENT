@@ -1,0 +1,19 @@
+{
+  "trace": "resultats/hassan/demo-qwen3-essai1.jsonl",
+  "model": "qwen3:1.7b",
+  "checks": {
+    "completed": true,
+    "four_tools_called": true,
+    "tool_dispatch_ok": true,
+    "sandbox_execution_ok": true,
+    "expected_demo_output": false,
+    "final_json": false,
+    "citations_supplied": false
+  },
+  "all_checks_passed": false,
+  "human_validation": null,
+  "steps": 2,
+  "calls": 4,
+  "latence_s": 36.0914,
+  "final": null
+}

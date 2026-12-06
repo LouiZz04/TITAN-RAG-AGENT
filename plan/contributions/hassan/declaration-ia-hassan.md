@@ -9,3 +9,6 @@ Les premières exécutions depuis l’environnement restreint ne pouvaient pas c
 Les questions gardent `origine: null` et `verifie_par: null`. La provenance IA doit être conservée après relecture ; le groupe doit respecter le plafond collectif du sujet. Le LoRA est un brouillon extrait des signatures et des corpus NetworkX 3.7 du kit (BSD-3-Clause, voir `donnees/BIBLIOTHEQUES.md`).
 
 Références techniques consultées pour l’implémentation : documentation officielle Ollama, https://docs.ollama.com/capabilities/tool-calling ; politique de confinement Bubblewrap, https://github.com/containers/bubblewrap/blob/main/README.md ; distribution NetworkX 3.7, https://pypi.org/project/networkx/3.7/ .
+
+
+Mise à jour après installation locale : Codex a téléchargé le runtime officiel Ollama et qwen3:1.7b dans le cache ignoré, puis exécuté quatre essais réels. Les erreurs observées (JSON, citation, argument symbol/symbole et arguments source/puits manquants) sont conservées et décrites dans `bilan-demo.md`. Un défaut du message de correction a été corrigé : il indiquait seulement des citations autorisées sans expliquer que l’absence de citation était la cause du refus. Le quatrième essai guidé réussit les contrôles mécaniques et son code final a été rejoué. Ce bilan n’est ni une relecture humaine ni un résultat du banc de 225 essais.

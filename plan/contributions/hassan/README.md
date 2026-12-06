@@ -2,6 +2,8 @@
 
 Branche `hassan/agent-sandbox`, groupe 4, NetworkX 3.7. Travail du 6 décembre 2026. Aucune publication distante ni fusion vers main. Les contributions de Mohammad sont conservées dans leur historique ; son moteur `src/verifdoc/recherche.py` est utilisé sans modification.
 
+Mise à jour : Ollama est désormais installé localement et une démonstration guidée réelle a réussi. Voir [le bilan des quatre essais](bilan-demo.md) et [l’installation locale](demo-locale.md). Les diagnostics initiaux d’absence sont conservés comme historique.
+
 ## Installation et reproduction locale
 
 Depuis la racine du dépôt, sur Linux non-root avec Bubblewrap et les espaces de noms utilisateur autorisés :
@@ -33,7 +35,7 @@ PYTHONPATH=src .venv/bin/python -m verifdoc.agent \
 
 Vérifier la quantification Q4_K_M avec `ollama show` avant les mesures. Le client contacte uniquement `127.0.0.1:11434`, sans proxy ni redirection, avec 4 096 tokens de contexte demandés, 1 024 tokens de génération maximum et température 0 pour la démonstration. La boucle autorise au plus 6 réponses de modèle et 10 appels d’outils par défaut, borne les arguments, les résultats et la taille de l’historique ; le budget d’historique en caractères reste une approximation du nombre de tokens.
 
-La tentative réellement exécutée ici est `resultats/hassan/tentative-ollama.jsonl` : connexion refusée, zéro appel d’outil et aucune réponse finale du modèle. `trajectoire-outils-reels.jsonl` contient quatre appels réussis au vrai moteur/outils, mais **aucun LLM**. Les réponses scriptées des tests unitaires ne sont pas des expériences. La trajectoire complète demandée pour v0.3 reste à produire sur une machine disposant d’Ollama.
+La tentative réellement exécutée ici est `resultats/hassan/tentative-ollama.jsonl` : connexion refusée, zéro appel d’outil et aucune réponse finale du modèle. `trajectoire-outils-reels.jsonl` contient quatre appels réussis au vrai moteur/outils, mais **aucun LLM**. Les réponses scriptées des tests unitaires ne sont pas des expériences. Une trajectoire complète ultérieure est disponible dans `resultats/hassan/demo-qwen3-essai4.jsonl` : quatre outils, trois étapes, JSON avec citation et code final rejoué. Voir `bilan-demo.md` pour les limites de cette démonstration guidée.
 
 ## Interfaces et configuration
 
@@ -47,7 +49,7 @@ Le runtime `/usr`, les bibliothèques système et le seul paquet NetworkX sont m
 
 Limites du worker, fixées aussi en limite dure : mémoire virtuelle 256 Mio, CPU 2 s, taille par fichier 1 Mio, 32 descripteurs, zéro nouveau processus, aucun core dump. Le parent impose 4 s de durée et 16 Kio cumulés stdout/stderr puis tue le groupe de processus. Les tests système contournent volontairement le filtre AST pour vérifier les protections de l’environnement elles-mêmes.
 
-29 tests ont réussi sans échec ni test ignoré dans `resultats/hassan/controles-finaux/controles.json`. Ils couvrent contrats JSON, périmètre, recherche réelle, boucle bornée, non-transmission des tests, calcul légitime, fichiers hôtes, runtime en lecture seule, nettoyage de l’environnement, séparation des répertoires temporaires, réseau loopback hôte, CPU, mémoire, durée, sortie, nombre de processus/descripteurs, taille par fichier, taille totale de /tmp et impossibilité de relever une limite dure. Ils ne constituent pas une preuve d’absence de faille noyau. Aucun support Windows ni filtre seccomp dédié n’est fourni.
+Les contrôles initiaux comptaient 29 tests ; la suite finale après intégration du modèle compte 36 réussites sans échec ni test ignoré dans `resultats/hassan/controles-demo-finaux/controles.json`. Ils couvrent contrats JSON, périmètre, recherche réelle, boucle bornée, non-transmission des tests, calcul légitime, fichiers hôtes, runtime en lecture seule, nettoyage de l’environnement, séparation des répertoires temporaires, réseau loopback hôte, CPU, mémoire, durée, sortie, nombre de processus/descripteurs, taille par fichier, taille totale de /tmp et impossibilité de relever une limite dure. Ils ne constituent pas une preuve d’absence de faille noyau. Aucun support Windows ni filtre seccomp dédié n’est fourni.
 
 ## Banc des 225 essais
 
@@ -82,6 +84,6 @@ Les cinq solutions de Mohammad passent ses tests actuels dans le sandbox (`relec
 2. Rédiger/relire les questions en respectant le plafond collectif de 25 % d’origine IA ; ne pas changer artificiellement leur provenance.
 3. Relire le LoRA, notamment ses dix exemples de test ; vérifier les doublons sémantiques entre les trois lots. Ce lot cible les signatures, pas une diversité de tâches de programmation.
 4. Effectuer la relecture de Mohammad, puis faire relire ton lot par Colin. Renseigner les validations seulement après ces actions.
-5. Installer le runtime local, confirmer la configuration de recherche retenue et produire la démonstration avec réponse finale ainsi que les mesures.
+5. Relancer le runtime local installé, confirmer la configuration de recherche retenue et effectuer les mesures après validation des données. La démonstration guidée avec réponse finale est désormais enregistrée.
 
 Le vérificateur global signale encore des livrables collectifs manquants, notamment les jeux assemblés, le rapport et les métriques. Ce lot préparatoire ne constitue pas un tag v0.3 validé. Voir `resultats/hassan/verification-depot.md`.

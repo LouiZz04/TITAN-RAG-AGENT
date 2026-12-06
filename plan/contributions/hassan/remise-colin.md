@@ -1,5 +1,7 @@
 # Remise préparée pour Colin — groupe 4 — 6 décembre 2026
 
+Mise à jour : le blocage Ollama mentionné dans le bilan initial ci-dessous est levé. Le commit `a5a7b47` ajoute le runtime local et les contrôles de réponse finale ; la trajectoire réelle réussie est `resultats/hassan/demo-qwen3-essai4.jsonl` (3 étapes, 4 appels, 97,5347 s). 36 tests passent et le code final a été rejoué. Consulter `bilan-demo.md` pour les quatre essais conservés, les commandes actualisées et les validations encore requises.
+
 Branche locale : `hassan/agent-sandbox`. Aucun push, aucune fusion vers main, aucun tag créé. Cette note est préparée dans le dépôt, pas envoyée à Colin.
 
 | Commit | Contenu |

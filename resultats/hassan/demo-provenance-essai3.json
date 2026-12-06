@@ -1,0 +1,49 @@
+{
+  "git_base": "88fc3fd8bb2a1a1a8b721a81d19b6eac17518729",
+  "runtime_release": "0.40.21",
+  "runtime_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64.tar.zst",
+  "inference_device": "cpu",
+  "python": "3.14.4",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "files_sha256": {
+    "src/verifdoc/agent.py": "309a2f1b2f6a9efb2f635326b23af6a656c3ab58b0c4e041480f11bfba0003ad",
+    "src/verifdoc/tools.py": "884e7e6b0c491c9ca79172e994c57051786de24fccda3487d15af6d68156e15d",
+    "src/verifdoc/sandbox.py": "bcce673e33ade2ae41288ea5a3fca028f8dff34e47eed6f9cecb174ded7b639b",
+    "src/verifdoc/_worker.py": "eff19083d9f2efca7869ca2435a22035d97b27b47f860ab2e3f9e8490575fc19",
+    "src/verifdoc/recherche.py": "4040caab149574882649aec0524c7b8c7f8c2c7baef2a4b19d880654457a77a2",
+    "src/verifdoc/search_mohammad.py": "01c0eaeaf65c039bf1709a6b2dab8e7e04b9cc428c9fb8b7825b60f736eee332",
+    "config/demo-agent.txt": "8fbb66040182e474e10b39e17d36bbe47c34376d3f0fc7a15d2f615a649f0286",
+    "config/recherche-mohammad.json": "4bbac7911605a200000ce51c80011b79bd684568a610cbbd51118a0cf3556da0",
+    "scripts/ollama_local.py": "672a50211bc6278b26ba1d9515204c3a572495a0022ae122417888b9626cf389"
+  },
+  "runtime_binary_sha256": "0b879e7ffffde8e814fd588c0699a3f0eca4bbc5d7dc86f8c80026c70e79997f",
+  "models": {
+    "models": [
+      {
+        "name": "qwen3:1.7b",
+        "model": "qwen3:1.7b",
+        "modified_at": "2026-12-06T15:08:39.839266933+01:00",
+        "size": 1359293444,
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "2.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    ]
+  }
+}
