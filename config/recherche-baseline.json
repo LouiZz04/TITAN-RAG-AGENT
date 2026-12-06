@@ -1,0 +1,5 @@
+{
+  "backend": "lexical_baseline",
+  "description": "Secours de développement non mesuré, en attente de la configuration de Mohammad",
+  "corpus": ["../donnees/corpus/networkx.algorithms.shortest_paths.jsonl", "../donnees/corpus/networkx.algorithms.flow.jsonl"]
+}
