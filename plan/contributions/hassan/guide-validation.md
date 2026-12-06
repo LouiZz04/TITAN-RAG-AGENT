@@ -55,3 +55,14 @@ Pour les cinq tâches, omettre `--ids`. Après correction d'un fichier Python, r
 Le validateur utilise désormais les codes de sortie suivants : 0 = contrôles demandés réussis, 1 = échec d'un contrôle ou d'une exécution, 2 = au moins un test demandé n'est pas encore écrit. Un code 0 ne représente jamais une validation humaine. Inspecter `task_runs` pour stdout/stderr et `human_pending` pour les relectures encore nécessaires.
 
 Point de contrat à clarifier avant les tests T15 : l'énoncé parle de capacités entières sur les arcs. Si elles sont toutes finies, un flot de coût non borné ne peut pas provenir d'un cycle de capacité infinie. Le cas `NetworkXUnbounded` proposé plus haut nécessite d'autoriser explicitement des capacités absentes (considérées infinies par NetworkX). Ne pas ajouter ce cas aux tests obligatoires avant clarification de cette précondition ; l'énoncé n'a pas été modifié automatiquement.
+
+## Depuis VS Code
+
+Ouvrir le dépôt comme dossier de travail. Garder actif l'onglet `tests-a-completer/T11.py` (ou T12–T15), enregistrer avec Ctrl+S, puis utiliser **Terminal → Exécuter la tâche…** :
+
+1. `Hassan : 1 - Aperçu des tests du fichier actif` vérifie la syntaxe et les marqueurs, puis affiche les changements prévus sans écrire.
+2. `Hassan : 2 - Importer les tests du fichier actif` modifie seulement le champ `tests`, avec sauvegarde.
+3. `Hassan : 3 - Exécuter les tests importés du fichier actif` utilise le sandbox ; il lit le JSONL et non le contenu non enregistré de l'éditeur.
+4. `Hassan : 4 - Vérifier les cinq tâches importées` exécute l'ensemble après import de chacun des cinq fichiers.
+
+Les tâches ne sont pas exécutées automatiquement à l'ouverture. Garder l'onglet T11–T15 actif pour les trois premières commandes. Un échec de Bubblewrap indique une isolation indisponible : ne pas remplacer le sandbox par une exécution directe. La pertinence des assertions doit être examinée séparément de ces contrôles syntaxiques et d'exécution. Aucun résultat automatique ne renseigne `verifie_par`.
