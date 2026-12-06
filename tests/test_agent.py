@@ -37,7 +37,7 @@ class AgentTest(unittest.TestCase):
 
     def test_roundtrip(self):
         client = ScriptedClient([call('signature', {'symbole': 'networkx.algorithms.flow.maximum_flow'}),
-                                 {'role': 'assistant', 'content': 'Réponse de test'}])
+                                 {'role': 'assistant', 'content': json.dumps({'reponse': 'Réponse de test', 'symboles': [], 'code': ''})}])
         result = run_agent('test', self.router, client, self.path)
         self.assertEqual(result['status'], 'completed')
         self.assertEqual(client.received[1][-1]['role'], 'tool')
@@ -64,3 +64,32 @@ class AgentTest(unittest.TestCase):
         result = run_agent('test', self.router, client, self.path)
         self.assertEqual(result['status'], 'error')
         self.assertIn('Arguments manquants', self.path.read_text())
+
+    def test_final_correction_is_bounded(self):
+        client = ScriptedClient([{'role': 'assistant', 'content': 'not JSON'}] * 2)
+        result = run_agent('test', self.router, client, self.path, max_steps=2)
+        self.assertEqual(result['status'], 'invalid_final')
+        self.assertEqual(len(client.received), 2)
+
+    def test_unknown_citation_rejected(self):
+        content = json.dumps({'reponse': 'Texte [invented#0]', 'symboles': [], 'code': ''})
+        client = ScriptedClient([{'role': 'assistant', 'content': content}])
+        result = run_agent('test', self.router, client, self.path, max_steps=1)
+        self.assertEqual(result['status'], 'invalid_final')
+
+    def test_final_correction_succeeds(self):
+        content = json.dumps({'reponse': 'Texte', 'symboles': [], 'code': ''})
+        client = ScriptedClient([{'role': 'assistant', 'content': 'not JSON'}, {'role': 'assistant', 'content': content}])
+        result = run_agent('test', self.router, client, self.path, max_steps=2)
+        self.assertEqual(result['status'], 'completed')
+
+    def test_missing_citation_feedback_explains_failure(self):
+        content = json.dumps({'reponse': 'Texte sans citation', 'symboles': [], 'code': ''})
+        corrected = json.dumps({'reponse': 'Texte [known#0]', 'symboles': [], 'code': ''})
+        client = ScriptedClient([{'role': 'assistant', 'content': content}, {'role': 'assistant', 'content': corrected}])
+        result = run_agent('test', self.router, client, self.path, max_steps=2, allowed_citations=['known#0'])
+        self.assertEqual(result['status'], 'completed')
+        feedback = client.received[1][-1]['content']
+        self.assertIn('citation exacte', feedback)
+        self.assertIn('[known#0]', feedback)
+        self.assertIn('DOIT', feedback)

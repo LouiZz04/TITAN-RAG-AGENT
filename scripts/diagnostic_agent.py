@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import platform
+from pathlib import Path
 import shutil
 import subprocess
 import urllib.request
@@ -14,7 +15,8 @@ report['networkx_version']=networkx.__version__
 report['bwrap']=shutil.which('bwrap')
 if report['bwrap']:
     report['bwrap_version']=subprocess.check_output([report['bwrap'],'--version'],text=True).strip()
-report['ollama_binary']=shutil.which('ollama')
+local=Path(__file__).resolve().parents[1]/'.cache/ollama-runtime/bin/ollama'
+report['ollama_binary']=shutil.which('ollama') or (str(local) if local.is_file() else None)
 try:
     http=urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with http.open('http://127.0.0.1:11434/api/tags',timeout=3) as r:

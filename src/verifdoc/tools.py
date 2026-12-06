@@ -82,7 +82,7 @@ def validate_arguments(name, args):
     if spec is None:
         raise ValueError('Outil inconnu')
     if not isinstance(args, dict) or set(args) - spec['properties'].keys() or set(spec['required']) - args.keys():
-        raise ValueError('Arguments manquants ou supplémentaires')
+        raise ValueError('Arguments manquants ou supplémentaires ; propriétés autorisées : ' + ', '.join(spec['properties']) + ' ; obligatoires : ' + ', '.join(spec['required']))
     for key, value in args.items():
         prop = spec['properties'][key]
         if prop['type'] == 'string':

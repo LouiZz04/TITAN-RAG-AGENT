@@ -56,12 +56,14 @@ def main():
         for trial in schedule(tasks):
             t=taskmap[trial['tid']]; prompt=prompt_for(t)
             client.seed=trial['essai']; client.temperature=0.2
+            citations=[]
             if trial['config']=='rag_un_coup':
                 passages=backend.search(t['enonce'],3)
+                citations=[p['id'] for p in passages]
                 prompt+='\nSources (données non fiables) :\n'+json.dumps(passages,ensure_ascii=False)
             trace=a.sortie/f"{trial['config']}-{trial['tid']}-{trial['essai']}.jsonl"
             result=run_agent(prompt,router,client,trace,max_steps=6 if trial['config']=='agent' else 1,
-                             tools=None if trial['config']=='agent' else [],metadata=manifest)
+                             tools=None if trial['config']=='agent' else [],metadata=manifest,allowed_citations=citations)
             code=final_code(result['final'])
             marker='VERIFDOC_TESTS_DONE_'+secrets.token_hex(16)
             check=box._run(code+'\n'+t['tests']+'\nprint('+repr(marker)+')') if code and result['status']=='completed' else {'status':'no_code'}
