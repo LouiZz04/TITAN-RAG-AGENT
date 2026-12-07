@@ -1,0 +1,124 @@
+{
+  "tests": 29,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "records": [
+    {
+      "test": "test_agent.AgentTest.test_call_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_agent.AgentTest.test_invalid_args_and_message",
+      "status": "passed"
+    },
+    {
+      "test": "test_agent.AgentTest.test_real_search_adapter",
+      "status": "passed"
+    },
+    {
+      "test": "test_agent.AgentTest.test_roundtrip",
+      "status": "passed"
+    },
+    {
+      "test": "test_agent.AgentTest.test_step_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_evaluation.EvaluationTest.test_code_parse",
+      "status": "passed"
+    },
+    {
+      "test": "test_evaluation.EvaluationTest.test_no_test_leak",
+      "status": "passed"
+    },
+    {
+      "test": "test_evaluation.EvaluationTest.test_schedule",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_closed_output_still_times_out",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_cpu_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_file_descriptor_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_file_size",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_hard_limits",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_host_files_and_env",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_legitimate_networkx",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_memory_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_network_namespace",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_output_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_process_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_readonly_and_scratch",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_scratch_total_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.IsolationTest.test_wall_limit",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.PolicyTest.test_missing_isolation_fails_closed",
+      "status": "passed"
+    },
+    {
+      "test": "test_sandbox.PolicyTest.test_policy",
+      "status": "passed"
+    },
+    {
+      "test": "test_tools.ToolsTest.test_published_schemas_match",
+      "status": "passed"
+    },
+    {
+      "test": "test_tools.ToolsTest.test_refusals",
+      "status": "passed"
+    },
+    {
+      "test": "test_tools.ToolsTest.test_search_contract",
+      "status": "passed"
+    },
+    {
+      "test": "test_tools.ToolsTest.test_search_out_of_scope",
+      "status": "passed"
+    },
+    {
+      "test": "test_tools.ToolsTest.test_signature_and_members",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "status": "invalid_final",
+  "final": "{\n  \"reponse\": \"Le programme a exécuté et a affiché le résultat `3`, qui correspond à la valeur du maximum flow.\",\n  \"symboles\": [\"networkx.algorithms.flow.maximum_flow\"],\n  \"code\": \"import networkx as nx\\nG = nx.DiGraph()\\nG.add_edge('s', 't', capacity=3)\\nvaleur, flot = nx.maximum_flow(G, 's', 't')\\nprint(valeur)\"\n}",
+  "etapes": 6,
+  "appels": 4,
+  "latence_s": 78.139
+}

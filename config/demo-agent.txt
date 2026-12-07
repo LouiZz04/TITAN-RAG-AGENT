@@ -1,0 +1,6 @@
+Démonstration guidée des quatre outils, pas une évaluation de programmation. Utilise réellement les quatre outils avec ces arguments exacts :
+1. recherche_documentaire : {"query":"maximum_flow capacity", "k":1}
+2. signature : {"symbole":"networkx.algorithms.flow.maximum_flow"}
+3. lister_membres : {"module":"networkx.algorithms.flow"}
+4. executer_python : {"code":"import networkx as nx\nG = nx.DiGraph()\nG.add_edge('s', 't', capacity=3)\nvaleur, flot = nx.maximum_flow(G, 's', 't')\nprint(valeur)"}
+Après les résultats, termine par un objet JSON valide contenant exactement reponse (texte français), symboles (liste de noms complets) et code (le programme complet exécuté). Dans reponse, rapporte la sortie réellement reçue et cite l’identifiant exact du passage sous la forme [identifiant]. N’invente pas de résultat ni de citation. Si un outil échoue, indique cet échec.

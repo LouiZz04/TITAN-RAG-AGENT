@@ -1,0 +1,7 @@
+{
+  "backend": "plugin",
+  "factory": "verifdoc.search_mohammad:create",
+  "options": {"config": "bm25_fenetre", "taille_fenetre": 180, "recouvrement": 40},
+  "source_commit": "f6d8599",
+  "statut": "Configuration BM25 disponible ; sélection mesurée finale de Mohammad attendue"
+}

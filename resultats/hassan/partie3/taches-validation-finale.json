@@ -1,0 +1,82 @@
+{
+  "structural_errors": [],
+  "human_pending": [
+    "Q28",
+    "Q29",
+    "Q30",
+    "Q31",
+    "Q32",
+    "Q33",
+    "Q34",
+    "Q35",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q39",
+    "Q40",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15"
+  ],
+  "task_runs": [
+    {
+      "tid": "T11",
+      "origine_tests": "ia_non_relue",
+      "redaction_personnelle_tests": false,
+      "stdout": "TESTS_COMPLETED_e373105ed60b96f445d6e771c82ed238\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1101
+    },
+    {
+      "tid": "T12",
+      "origine_tests": "ia_non_relue",
+      "redaction_personnelle_tests": false,
+      "stdout": "TESTS_COMPLETED_3cf9ce05dde9011b31b4eb26ce5d7e4f\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1113
+    },
+    {
+      "tid": "T13",
+      "origine_tests": "ia_non_relue",
+      "redaction_personnelle_tests": false,
+      "stdout": "TESTS_COMPLETED_9ff2ba38f7cd58c16b2602ab7b2ee2c7\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1138
+    },
+    {
+      "tid": "T14",
+      "origine_tests": "ia_non_relue",
+      "redaction_personnelle_tests": false,
+      "stdout": "TESTS_COMPLETED_1b2fbeadb7820fd2b4e8975141be65c2\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1152
+    },
+    {
+      "tid": "T15",
+      "origine_tests": "ia_non_relue",
+      "redaction_personnelle_tests": false,
+      "stdout": "TESTS_COMPLETED_b1f4266fef36473ba675911335202d7c\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1142
+    }
+  ],
+  "missing_tests": [],
+  "lora": {
+    "train": 50,
+    "test": 10,
+    "symbol_overlap": 0,
+    "review": "pending"
+  }
+}

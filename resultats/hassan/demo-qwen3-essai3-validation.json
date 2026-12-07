@@ -1,0 +1,25 @@
+{
+  "trace": "resultats/hassan/demo-qwen3-essai3.jsonl",
+  "model": "qwen3:1.7b",
+  "checks": {
+    "completed": false,
+    "four_tools_called": true,
+    "tool_dispatch_ok": true,
+    "sandbox_execution_ok": true,
+    "expected_demo_output": true,
+    "final_json": true,
+    "citations_supplied": false
+  },
+  "all_checks_passed": false,
+  "human_validation": null,
+  "steps": 6,
+  "calls": 4,
+  "latence_s": 78.139,
+  "final": {
+    "reponse": "Le programme a exécuté et a affiché le résultat `3`, qui correspond à la valeur du maximum flow.",
+    "symboles": [
+      "networkx.algorithms.flow.maximum_flow"
+    ],
+    "code": "import networkx as nx\nG = nx.DiGraph()\nG.add_edge('s', 't', capacity=3)\nvaleur, flot = nx.maximum_flow(G, 's', 't')\nprint(valeur)"
+  }
+}

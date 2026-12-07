@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Hassan : 1 - Aperçu des tests du fichier actif",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["scripts/integrer_tests_hassan.py", "--ids", "${fileBasenameNoExtension}"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "presentation": {"reveal": "always", "focus": true, "panel": "dedicated"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Hassan : 2 - Importer les tests du fichier actif",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["scripts/integrer_tests_hassan.py", "--ids", "${fileBasenameNoExtension}", "--appliquer"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "presentation": {"reveal": "always", "focus": true, "panel": "dedicated"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Hassan : 3 - Exécuter les tests importés du fichier actif",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["scripts/valider_lot_hassan.py", "--tests", "--ids", "${fileBasenameNoExtension}"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "presentation": {"reveal": "always", "focus": true, "panel": "dedicated"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Hassan : 4 - Vérifier les cinq tâches importées",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["scripts/valider_lot_hassan.py", "--tests"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "presentation": {"reveal": "always", "focus": true, "panel": "dedicated"},
+      "problemMatcher": []
+    }
+  ]
+}

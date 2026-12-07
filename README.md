@@ -146,3 +146,11 @@ python verifier_depot.py . --sortie verification.md
 
 `--rejouer` exécute du code produit par un modèle : faites-le dans votre environnement virtuel, jamais avec des
 droits administrateur. `evaluer.py` n'est pas un bac à sable ; c'est à vous d'en construire un (lot 4).
+
+## Lot de Hassan : agent et bac à sable
+
+Les commandes d’installation, la démonstration Ollama, les contrôles d’isolation,
+le banc des 225 essais et les validations encore nécessaires sont décrits dans
+[la livraison de Hassan](plan/contributions/hassan/README.md).
+Le matériel réellement utilisé pour les contrôles est enregistré dans
+`resultats/hassan/dependances.json` ; les résultats ne sont pas attribués à la machine de Colin.
