@@ -59,3 +59,19 @@ class PersonalTestsImport(unittest.TestCase):
         self.assertEqual(validator.exit_status(report),1)
         report['missing_tests']=[];report['task_runs']=[{'status':'ok'}]
         self.assertEqual(validator.exit_status(report),0)
+
+    def test_early_exit_is_not_a_pass(self):
+        from unittest.mock import patch
+        with patch.object(validator, 'Sandbox') as sandbox:
+            sandbox.return_value._run.return_value={'status':'ok','stdout':'','stderr':''}
+            self.assertEqual(validator.run_task('pass','assert 1')['status'],'incomplete_tests')
+
+    def test_completion_marker_confirms_tests_ran_to_end(self):
+        import ast
+        from unittest.mock import patch
+        def complete(code):
+            marker=ast.parse(code).body[-1].value.args[0].value
+            return {'status':'ok','stdout':marker+'\n','stderr':''}
+        with patch.object(validator, 'Sandbox') as sandbox:
+            sandbox.return_value._run.side_effect=complete
+            self.assertEqual(validator.run_task('pass','assert 1')['status'],'ok')

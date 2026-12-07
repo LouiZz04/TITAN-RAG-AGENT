@@ -4,6 +4,7 @@ import re
 import importlib
 from collections import Counter
 import json
+import secrets
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
@@ -13,6 +14,15 @@ from verifdoc.sandbox import Sandbox
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'plan/contributions/hassan'
 def read(path): return [json.loads(s) for s in path.read_text().splitlines() if s.strip()]
+
+def run_task(solution, tests):
+    marker='TESTS_COMPLETED_'+secrets.token_hex(16)
+    result=Sandbox()._run(solution+'\n'+tests+'\nprint('+repr(marker)+')')
+    completed=result['status']=='ok' and marker in result.get('stdout','').splitlines()
+    if result['status']=='ok' and not completed:
+        result['status']='incomplete_tests'
+    return result
+
 
 def validate(run_tests=False, ids=None):
     report={'structural_errors':[], 'human_pending':[], 'task_runs':[], 'missing_tests':[]}
@@ -50,8 +60,9 @@ def validate(run_tests=False, ids=None):
         if run_tests and selected and not t['tests'].strip():
             report['missing_tests'].append(t['id'])
         if run_tests and selected and t['tests'].strip():
-            result=Sandbox()._run(solution+'\n'+t['tests'])
-            report['task_runs'].append({'tid':t['id'],**result})
+            result=run_task(solution,t['tests'])
+            report['task_runs'].append({'tid':t['id'],'origine_tests':t.get('origine_tests','non_renseignee'),
+                                        'redaction_personnelle_tests':t.get('redaction_personnelle_tests'),**result})
     report['lora']={'train':50,'test':10,'symbol_overlap':0,'review':'pending'}
     return report
 

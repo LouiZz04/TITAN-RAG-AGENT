@@ -26,6 +26,13 @@ def final_code(text):
         return value['code'] if isinstance(value,dict) and isinstance(value.get('code'),str) else ''
     except (ValueError,TypeError): return ''
 
+def validate_task_prerequisites(tasks):
+    if len(tasks)!=15 or {t['id'] for t in tasks}!={f'T{i:02d}' for i in range(1,16)}:
+        raise ValueError('15 tâches T01–T15 uniques requises')
+    if any(not t.get('tests','').strip() or not t.get('verifie_par') or t.get('redaction_personnelle_tests') is False for t in tasks):
+        raise ValueError('Tests personnels et relecture croisée requis avant les mesures')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--taches',type=Path,default=Path('data/taches.jsonl'))
@@ -38,10 +45,7 @@ def main():
         print(json.dumps({'statut':'plan_non_execute','essais':schedule(tasks)},ensure_ascii=False,indent=2)); return 0
     check_version()
     tasks=[json.loads(s) for s in a.taches.read_text().splitlines() if s.strip()]
-    if len(tasks)!=15 or {t['id'] for t in tasks}!={f'T{i:02d}' for i in range(1,16)}:
-        raise ValueError('15 tâches T01–T15 uniques requises')
-    if any(not t.get('tests','').strip() or not t.get('verifie_par') for t in tasks):
-        raise ValueError('Tests personnels et relecture croisée requis avant les mesures')
+    validate_task_prerequisites(tasks)
     backend,search_config=load_search(a.recherche); box=Sandbox(); router=ToolRouter(backend,box)
     probe=box.execute('print("ready")')
     if probe['status']!='ok': raise RuntimeError(probe)
