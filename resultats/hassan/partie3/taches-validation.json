@@ -1,0 +1,72 @@
+{
+  "structural_errors": [],
+  "human_pending": [
+    "Q28",
+    "Q29",
+    "Q30",
+    "Q31",
+    "Q32",
+    "Q33",
+    "Q34",
+    "Q35",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q39",
+    "Q40",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15"
+  ],
+  "task_runs": [
+    {
+      "tid": "T11",
+      "stdout": "",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1048
+    },
+    {
+      "tid": "T12",
+      "stdout": "",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1042
+    },
+    {
+      "tid": "T13",
+      "stdout": "",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1035
+    },
+    {
+      "tid": "T14",
+      "stdout": "",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.0994
+    },
+    {
+      "tid": "T15",
+      "stdout": "",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1026
+    }
+  ],
+  "missing_tests": [],
+  "lora": {
+    "train": 50,
+    "test": 10,
+    "symbol_overlap": 0,
+    "review": "pending"
+  }
+}

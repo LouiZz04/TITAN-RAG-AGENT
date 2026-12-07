@@ -1,3 +1,5 @@
+> État actualisé au 7 décembre : voir [livraison partie 3](livraison-partie3.md). Ce bilan conserve les essais historiques du 6 décembre.
+
 # Démonstration réelle — 6 décembre 2026
 
 Le blocage Ollama est levé sur cette machine. Runtime officiel 0.40.21 installé localement, modèle `qwen3:1.7b`, quantification Q4_K_M confirmée, inférence CPU. Les poids restent dans `.cache/`, hors Git. Le serveur temporaire est arrêté après vérification ; le relancer avec `scripts/ollama_local.py serve` pour reproduire.

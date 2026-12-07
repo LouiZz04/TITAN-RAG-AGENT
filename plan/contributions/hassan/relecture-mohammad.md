@@ -16,3 +16,5 @@ Fichiers : `../mohammad/questions.jsonl`, `taches.jsonl`, `solutions/`, `lora/`.
 La déclaration IA de Mohammad indique des brouillons assistés : ne pas considérer `origine: null` comme `humain`. Résoudre le quota collectif avec le trinôme sans effacer la provenance.
 
 Table à compléter par Hassan pour chaque Q15–Q27 et T06–T10 : identifiant, preuve consultée, contrôle exécuté, correction proposée, décision, date. L’exécution de tests automatiques ne remplace pas cette décision.
+
+Contrôle technique du 7 décembre : les cinq solutions passent dans le sandbox ; le validateur original de Mohammad, exécuté via `scripts/valider_mohammad_isole.py`, signale zéro point à corriger selon ses contrôles. Résultats : `resultats/hassan/partie3/mohammad-relecture.json` et `validateur-mohammad.txt`. Cela ne clôt aucun des points de relecture humaine ci-dessus.

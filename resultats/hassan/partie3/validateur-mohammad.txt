@@ -1,0 +1,87 @@
+Corpus chargé : 82 symboles NetworkX 3.7
+
+=== 1. Tokenisation (lot 2 / v0.1) ===
+[OK] resultats/tokenisation.csv présent
+[OK] resultats/tokenisation.md présent
+
+=== 2. Questions Q15–Q27 ===
+[OK] Nombre de questions : 13/13
+[OK] Identifiants Q15–Q27 exacts (manquants=[], en trop=[])
+[OK] Quota type `parametre` : 2/2
+[OK] Quota type `defaut` : 3/3
+[OK] Quota type `exception` : 2/2
+[OK] Quota type `comparaison` : 2/2
+[OK] Quota type `reformulation` : 2/2
+[OK] Quota type `inexistant` : 2/2
+[OK] Q15 : preuve `networkx.algorithms.shortest_paths.astar_path` présente dans le corpus NetworkX
+[OK] Q15 : extrait `heuristic : function` retrouvé dans `networkx.algorithms.shortest_paths.astar_path`
+[OK] Q15 : symbole `networkx.algorithms.shortest_paths.astar_path` importable sous NetworkX 3.7
+[OK] Q16 : preuve `networkx.algorithms.flow.capacity_scaling` présente dans le corpus NetworkX
+[OK] Q16 : extrait `demand : string` retrouvé dans `networkx.algorithms.flow.capacity_scaling`
+[OK] Q16 : symbole `networkx.algorithms.flow.capacity_scaling` importable sous NetworkX 3.7
+[OK] Q17 : preuve `networkx.algorithms.shortest_paths.shortest_path` présente dans le corpus NetworkX
+[OK] Q17 : extrait `method : string, optional (default = 'dijkstra')` retrouvé dans `networkx.algorithms.shortest_paths.shortest_path`
+[OK] Q17 : symbole `networkx.algorithms.shortest_paths.shortest_path` importable sous NetworkX 3.7
+[OK] Q18 : preuve `networkx.algorithms.flow.maximum_flow` présente dans le corpus NetworkX
+[OK] Q18 : extrait `considered to have infinite capacity` retrouvé dans `networkx.algorithms.flow.maximum_flow`
+[OK] Q18 : symbole `networkx.algorithms.flow.maximum_flow` importable sous NetworkX 3.7
+[OK] Q19 : preuve `networkx.algorithms.shortest_paths.negative_edge_cycle` présente dans le corpus NetworkX
+[OK] Q19 : extrait `heuristic=True` retrouvé dans `networkx.algorithms.shortest_paths.negative_edge_cycle`
+[OK] Q19 : symbole `networkx.algorithms.shortest_paths.negative_edge_cycle` importable sous NetworkX 3.7
+[OK] Q20 : preuve `networkx.algorithms.flow.gomory_hu_tree` présente dans le corpus NetworkX
+[OK] Q20 : extrait `NetworkXNotImplemented` retrouvé dans `networkx.algorithms.flow.gomory_hu_tree`
+[OK] Q20 : symbole `networkx.algorithms.flow.gomory_hu_tree` importable sous NetworkX 3.7
+[OK] Q20 : symbole `networkx.NetworkXNotImplemented` importable sous NetworkX 3.7
+[OK] Q21 : preuve `networkx.algorithms.shortest_paths.find_negative_cycle` présente dans le corpus NetworkX
+[OK] Q21 : extrait `NetworkXError is raised` retrouvé dans `networkx.algorithms.shortest_paths.find_negative_cycle`
+[OK] Q21 : symbole `networkx.algorithms.shortest_paths.find_negative_cycle` importable sous NetworkX 3.7
+[OK] Q21 : symbole `networkx.NetworkXError` importable sous NetworkX 3.7
+[OK] Q22 : preuve `networkx.algorithms.flow.min_cost_flow` présente dans le corpus NetworkX
+[OK] Q22 : extrait `Returns a minimum cost flow` retrouvé dans `networkx.algorithms.flow.min_cost_flow`
+[OK] Q22 : preuve `networkx.algorithms.flow.min_cost_flow_cost` présente dans le corpus NetworkX
+[OK] Q22 : extrait `Find the cost of a minimum cost flow` retrouvé dans `networkx.algorithms.flow.min_cost_flow_cost`
+[OK] Q22 : symbole `networkx.algorithms.flow.min_cost_flow` importable sous NetworkX 3.7
+[OK] Q22 : symbole `networkx.algorithms.flow.min_cost_flow_cost` importable sous NetworkX 3.7
+[OK] Q23 : preuve `networkx.algorithms.shortest_paths.negative_edge_cycle` présente dans le corpus NetworkX
+[OK] Q23 : extrait `Returns True if there exists a negative edge cycle` retrouvé dans `networkx.algorithms.shortest_paths.negative_edge_cycle`
+[OK] Q23 : preuve `networkx.algorithms.shortest_paths.find_negative_cycle` présente dans le corpus NetworkX
+[OK] Q23 : extrait `Returns a cycle with negative total weight` retrouvé dans `networkx.algorithms.shortest_paths.find_negative_cycle`
+[OK] Q23 : symbole `networkx.algorithms.shortest_paths.negative_edge_cycle` importable sous NetworkX 3.7
+[OK] Q23 : symbole `networkx.algorithms.shortest_paths.find_negative_cycle` importable sous NetworkX 3.7
+[OK] Q24 : preuve `networkx.algorithms.shortest_paths.average_shortest_path_length` présente dans le corpus NetworkX
+[OK] Q24 : extrait `Returns the average shortest path length` retrouvé dans `networkx.algorithms.shortest_paths.average_shortest_path_length`
+[OK] Q24 : symbole `networkx.algorithms.shortest_paths.average_shortest_path_length` importable sous NetworkX 3.7
+[OK] Q25 : preuve `networkx.algorithms.flow.gomory_hu_tree` présente dans le corpus NetworkX
+[OK] Q25 : extrait `Gomory-Hu tree` retrouvé dans `networkx.algorithms.flow.gomory_hu_tree`
+[OK] Q25 : symbole `networkx.algorithms.flow.gomory_hu_tree` importable sous NetworkX 3.7
+[OK] Q26 (inexistant) : preuves=[] et symboles_attendus=[]
+[OK] Q27 (inexistant) : preuves=[] et symboles_attendus=[]
+
+=== 3. Tâches T06–T10 ===
+[OK] Nombre de tâches : 5/5
+[OK] Identifiants T06–T10 exacts
+[OK] Tâches difficiles : 2/2
+[OK] T06 contient au moins un `assert`
+[OK] Solution `plan/contributions/mohammad/solutions/T06.py` présente
+[OK] T06 : tests exécutés sur la solution (OK)
+[OK] T07 contient au moins un `assert`
+[OK] Solution `plan/contributions/mohammad/solutions/T07.py` présente
+[OK] T07 : tests exécutés sur la solution (OK)
+[OK] T08 contient au moins un `assert`
+[OK] Solution `plan/contributions/mohammad/solutions/T08.py` présente
+[OK] T08 : tests exécutés sur la solution (OK)
+[OK] T09 contient au moins un `assert`
+[OK] Solution `plan/contributions/mohammad/solutions/T09.py` présente
+[OK] T09 : tests exécutés sur la solution (OK)
+[OK] T10 contient au moins un `assert`
+[OK] Solution `plan/contributions/mohammad/solutions/T10.py` présente
+[OK] T10 : tests exécutés sur la solution (OK)
+
+=== 4. LoRA (50 train / 10 test) ===
+[OK] LoRA train : 50/50
+[OK] LoRA test : 10/10
+[OK] Fuite exacte train/test : 0
+[OK] LoRA train : 0 exemple(s) au format JSON invalide
+[OK] LoRA test : 0 exemple(s) au format JSON invalide
+
+Bilan : 0 point(s) à compléter/corriger.

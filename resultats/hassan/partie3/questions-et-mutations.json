@@ -1,0 +1,197 @@
+{
+  "human_validation": null,
+  "questions": [
+    {
+      "qid": "Q28",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.2227,
+      "passed": true
+    },
+    {
+      "qid": "Q29",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.099,
+      "passed": true
+    },
+    {
+      "qid": "Q30",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.0986,
+      "passed": true
+    },
+    {
+      "qid": "Q31",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1027,
+      "passed": true
+    },
+    {
+      "qid": "Q32",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1055,
+      "passed": true
+    },
+    {
+      "qid": "Q33",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1075,
+      "passed": true
+    },
+    {
+      "qid": "Q34",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1099,
+      "passed": true
+    },
+    {
+      "qid": "Q35",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.0974,
+      "passed": true
+    },
+    {
+      "qid": "Q36",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1004,
+      "passed": true
+    },
+    {
+      "qid": "Q37",
+      "stdout": "probe_finished\n",
+      "stderr": "",
+      "status": "ok",
+      "returncode": 0,
+      "duration_s": 0.1088,
+      "passed": true
+    }
+  ],
+  "mutations": [
+    {
+      "tid": "T11",
+      "mutation": "limite ignoree",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 11, in <module>\nAssertionError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.1108
+    },
+    {
+      "tid": "T11",
+      "mutation": "exception supprimee",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 26, in <module>\nAssertionError: Une limite négative doit lever ValueError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.1078
+    },
+    {
+      "tid": "T12",
+      "mutation": "mauvais attribut",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 15, in <module>\nAssertionError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.1085
+    },
+    {
+      "tid": "T12",
+      "mutation": "inaccessible vaut zero",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 17, in <module>\nAssertionError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.1058
+    },
+    {
+      "tid": "T13",
+      "mutation": "mauvais attribut",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 26, in <module>\n  File \"<verifdoc>\", line 10, in verifier_coupe\n  File \"<verifdoc>\", line 3, in coupe_reseau\n  File \"/opt/site/networkx/utils/decorators.py\", line 785, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 8\", line 3, in argmap_minimum_cut_5\n    import gzip\n            ^^^\n  File \"/opt/site/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/site/networkx/algorithms/flow/maxflow.py\", line 526, in minimum_cut\n    R = flow_func(flowG, _s, _t, capacity=capacity, value_only=True, **kwargs)\n  File \"/opt/site/networkx/utils/decorators.py\", line 785, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 12\", line 3, in argmap_preflow_push_9\n    import gzip\n            ^^^\n  File \"/opt/site/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/site/networkx/algorithms/flow/preflowpush.py\", line 431, in preflow_push\n    R = preflow_push_impl(G, s, t, capacity, residual, global_relabel_freq, value_only)\n  File \"/opt/site/networkx/algorithms/flow/preflowpush.py\", line 41, in preflow_push_impl\n    detect_unboundedness(R, s, t)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/opt/site/networkx/utils/decorators.py\", line 785, in func\n    return argmap._lazy_compile(__wrapper)(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"<class 'networkx.utils.decorators.argmap'> compilation 20\", line 3, in argmap_detect_unboundedness_17\n    import gzip\n            ^^^\n  File \"/opt/site/networkx/utils/backends.py\", line 551, in _call_if_no_backends_installed\n    return self.orig_func(*args, **kwargs)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/site/networkx/algorithms/flow/utils.py\", line 174, in detect_unboundedness\n    raise nx.NetworkXUnbounded(\n        \"Infinite capacity path, flow unbounded above.\"\n    )\nnetworkx.exception.NetworkXUnbounded: Infinite capacity path, flow unbounded above.\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.132
+    },
+    {
+      "tid": "T13",
+      "mutation": "valeur fausse",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 26, in <module>\n  File \"<verifdoc>\", line 12, in verifier_coupe\nAssertionError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.0991
+    },
+    {
+      "tid": "T14",
+      "mutation": "un seul depot",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 14, in <module>\nAssertionError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.0983
+    },
+    {
+      "tid": "T14",
+      "mutation": "mauvais attribut",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 14, in <module>\nAssertionError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.098
+    },
+    {
+      "tid": "T15",
+      "mutation": "cout constant",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 36, in <module>\n  File \"<verifdoc>\", line 17, in verifier_transport\nAssertionError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.105
+    },
+    {
+      "tid": "T15",
+      "mutation": "mutation du graphe",
+      "killed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/opt/worker.py\", line 20, in <module>\n    exec(compile(request['code'], '<verifdoc>', 'exec'), {'__name__': '__main__'})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<verifdoc>\", line 37, in <module>\n  File \"<verifdoc>\", line 27, in verifier_transport\nAssertionError\n",
+      "status": "execution_error",
+      "returncode": 1,
+      "duration_s": 0.1012
+    }
+  ]
+}

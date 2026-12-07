@@ -1,0 +1,130 @@
+{
+  "errors": [],
+  "questions": [
+    {
+      "qid": "Q28",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q29",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q30",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q31",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q32",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q33",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q34",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q35",
+      "checks": [
+        true,
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q36",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q37",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q38",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q39",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    },
+    {
+      "qid": "Q40",
+      "checks": [
+        true
+      ],
+      "human_validation": null
+    }
+  ],
+  "question_categories": {
+    "parametre": 2,
+    "defaut": 2,
+    "exception": 3,
+    "comparaison": 1,
+    "reformulation": 2,
+    "inexistant": 3
+  },
+  "quota": {
+    "ai_proposals_hassan": 13,
+    "group_limit_if_40_questions": 10,
+    "human_allocation": "pending",
+    "promoted_to_final_dataset": false
+  },
+  "lora": {
+    "hassan": {
+      "train": {
+        "count": 50,
+        "duplicate_user_prompts": 0,
+        "verified_live_signatures": 50
+      },
+      "test": {
+        "count": 10,
+        "duplicate_user_prompts": 0,
+        "verified_live_signatures": 10
+      }
+    },
+    "own_train_test_exact_overlap": 0,
+    "group_train_test_exact_overlap": [],
+    "group_near_matches_to_review": [],
+    "colin_ref": "2b7e126553836671e7e5e1dbefac7aa41fda33de",
+    "semantic_review": "pending; lexical checks do not prove semantic disjointness"
+  }
+}

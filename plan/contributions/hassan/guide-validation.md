@@ -1,6 +1,6 @@
 # Lot de Hassan — brouillons du 6 décembre 2026
 
-Aucune validation humaine n’est déclarée. `auteur: C` désigne le lot attribué, pas une affirmation de rédaction humaine. Questions et solutions proposées avec l’aide de Codex. `origine` et `verifie_par` restent null. Les tests de tâches sont volontairement vides : Hassan doit les écrire personnellement, puis Colin réalise la relecture croisée. Ne pas assembler ces brouillons dans les données finales avant cette étape.
+Aucune validation humaine n’est déclarée. `auteur: C` désigne le lot attribué, pas une affirmation de rédaction humaine. Questions et solutions proposées avec l’aide de Codex. `origine` et `verifie_par` restent null. Mise à jour du 7 décembre : les tests IA de `tests-ia/` sont intégrés aux tâches comme références techniques. Les squelettes personnels de `tests-a-completer/` restent à compléter par Hassan, puis Colin réalise la relecture croisée. Les champs `origine_tests: ia_non_relue` et `redaction_personnelle_tests: false` ne doivent changer qu’après rédaction effective et examen de la provenance. Ne pas assembler ces brouillons dans les données finales avant cette étape.
 
 ## Questions
 
@@ -54,7 +54,7 @@ Pour les cinq tâches, omettre `--ids`. Après correction d'un fichier Python, r
 
 Le validateur utilise désormais les codes de sortie suivants : 0 = contrôles demandés réussis, 1 = échec d'un contrôle ou d'une exécution, 2 = au moins un test demandé n'est pas encore écrit. Un code 0 ne représente jamais une validation humaine. Inspecter `task_runs` pour stdout/stderr et `human_pending` pour les relectures encore nécessaires.
 
-Point de contrat à clarifier avant les tests T15 : l'énoncé parle de capacités entières sur les arcs. Si elles sont toutes finies, un flot de coût non borné ne peut pas provenir d'un cycle de capacité infinie. Le cas `NetworkXUnbounded` proposé plus haut nécessite d'autoriser explicitement des capacités absentes (considérées infinies par NetworkX). Ne pas ajouter ce cas aux tests obligatoires avant clarification de cette précondition ; l'énoncé n'a pas été modifié automatiquement.
+Le contrat proposé de T15 a été clarifié le 7 décembre : une capacité présente est un entier non négatif ; une capacité absente vaut l’infini. Le test du cycle négatif non borné est donc cohérent. Cette précision technique reste soumise à votre relecture.
 
 ## Depuis VS Code
 

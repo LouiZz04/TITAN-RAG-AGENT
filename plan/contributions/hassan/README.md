@@ -1,6 +1,8 @@
 # Livraison de Hassan — Agent, isolation et données proposées
 
-Branche `hassan/agent-sandbox`, groupe 4, NetworkX 3.7. Travail du 6 décembre 2026. Aucune publication distante ni fusion vers main. Les contributions de Mohammad sont conservées dans leur historique ; son moteur `src/verifdoc/recherche.py` est utilisé sans modification.
+Branche `hassan/agent-sandbox`, groupe 4, NetworkX 3.7. Travail des 6 et 7 décembre 2026.
+
+État actuel et preuves : [livraison partie 3](livraison-partie3.md). Aucune publication distante ni fusion vers main. Les contributions de Mohammad sont conservées dans leur historique ; son moteur `src/verifdoc/recherche.py` est utilisé sans modification.
 
 Mise à jour : Ollama est désormais installé localement et une démonstration guidée réelle a réussi. Voir [le bilan des quatre essais](bilan-demo.md) et [l’installation locale](demo-locale.md). Les diagnostics initiaux d’absence sont conservés comme historique.
 
@@ -19,7 +21,7 @@ python3 -m venv .venv
 
 Les destinations de traces doivent être nouvelles : aucun résultat précédent n’est écrasé. Si le système interdit les espaces de noms, les tests système sont signalés comme ignorés et la commande de vérification échoue ; l’exécution Python n’est jamais remplacée par une exécution non isolée.
 
-Matériel réellement utilisé pour ces contrôles : voir `resultats/hassan/dependances.json` (Python 3.14.4, Linux x86_64, Bubblewrap 0.11.1). Ce n’est pas une mesure sur la machine de Colin décrite dans le manifeste. NetworkX 3.7 est installé. `numpy`, `torch`, `sentence_transformers` et Ollama sont absents au diagnostic ; BM25 n’en dépend pas. E5/RRF nécessitent les dépendances ML et les poids E5 locaux avant leur mesure.
+Matériel réellement utilisé pour ces contrôles : voir `resultats/hassan/dependances.json` (Python 3.14.4, Linux x86_64, Bubblewrap 0.11.1). Ce n’est pas une mesure sur la machine de Colin décrite dans le manifeste. NetworkX 3.7 est installé. Au diagnostic initial, `numpy`, `torch`, `sentence_transformers` et Ollama étaient absents. Ollama et Qwen3 sont maintenant installés et vérifiés ; les trois dépendances ML restent absentes. BM25 n’en dépend pas. E5/RRF nécessitent les dépendances ML et les poids E5 locaux avant leur mesure.
 
 ## Démonstration avec le vrai modèle
 
@@ -49,7 +51,7 @@ Le runtime `/usr`, les bibliothèques système et le seul paquet NetworkX sont m
 
 Limites du worker, fixées aussi en limite dure : mémoire virtuelle 256 Mio, CPU 2 s, taille par fichier 1 Mio, 32 descripteurs, zéro nouveau processus, aucun core dump. Le parent impose 4 s de durée et 16 Kio cumulés stdout/stderr puis tue le groupe de processus. Les tests système contournent volontairement le filtre AST pour vérifier les protections de l’environnement elles-mêmes.
 
-Les contrôles initiaux comptaient 29 tests ; la suite finale après intégration du modèle compte 36 réussites sans échec ni test ignoré dans `resultats/hassan/controles-demo-finaux/controles.json`. Ils couvrent contrats JSON, périmètre, recherche réelle, boucle bornée, non-transmission des tests, calcul légitime, fichiers hôtes, runtime en lecture seule, nettoyage de l’environnement, séparation des répertoires temporaires, réseau loopback hôte, CPU, mémoire, durée, sortie, nombre de processus/descripteurs, taille par fichier, taille totale de /tmp et impossibilité de relever une limite dure. Ils ne constituent pas une preuve d’absence de faille noyau. Aucun support Windows ni filtre seccomp dédié n’est fourni.
+Les contrôles initiaux comptaient 29 tests ; la suite du 7 décembre compte 45 réussites sans échec ni test ignoré dans `resultats/hassan/partie3/controles-livraison/controles.json`. Ils couvrent contrats JSON, périmètre, recherche réelle, boucle bornée, non-transmission des tests, calcul légitime, fichiers hôtes, runtime en lecture seule, nettoyage de l’environnement, séparation des répertoires temporaires, réseau loopback hôte, CPU, mémoire, durée, sortie, nombre de processus/descripteurs, taille par fichier, taille totale de /tmp et impossibilité de relever une limite dure. Ils ne constituent pas une preuve d’absence de faille noyau. Aucun support Windows ni filtre seccomp dédié n’est fourni.
 
 ## Banc des 225 essais
 
@@ -80,7 +82,7 @@ Les cinq solutions de Mohammad passent ses tests actuels dans le sandbox (`relec
 
 ## Intervention de Hassan et du trinôme
 
-1. Écrire personnellement les tests T11–T15 avec le guide, puis lancer `scripts/valider_lot_hassan.py --tests`. Les cinq exemples exécutés dans `exploration-solutions.json` ne remplacent pas ces tests.
+1. Écrire personnellement les tests T11–T15 avec le guide, puis lancer `scripts/valider_lot_hassan.py --tests`. Les cinq suites IA intégrées passent dans le sandbox, mais ne remplacent pas cette rédaction personnelle.
 2. Rédiger/relire les questions en respectant le plafond collectif de 25 % d’origine IA ; ne pas changer artificiellement leur provenance.
 3. Relire le LoRA, notamment ses dix exemples de test ; vérifier les doublons sémantiques entre les trois lots. Ce lot cible les signatures, pas une diversité de tâches de programmation.
 4. Effectuer la relecture de Mohammad, puis faire relire ton lot par Colin. Renseigner les validations seulement après ces actions.
