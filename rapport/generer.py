@@ -25,6 +25,11 @@ INK, MUTED, TEAL, PALE, LINE = "#173044", "#3f5b69", "#006e68", "#eaf5f3", "#d9e
 W, H, LEFT, RIGHT = 595.28, 841.89, 46, 549
 WIDTH = RIGHT - LEFT
 NB_PAGES = 9
+REPO_URL = "https://github.com/LouiZz04/TITAN-RAG-AGENT"
+PILOT_BRANCH_URL = f"{REPO_URL}/tree/colin/verifdoc-rendu"
+AGENT_CAMPAIGNS = tuple(Path("resultats") / name for name in (
+    "evaluation-agent-v6", "evaluation-agent-v5", "evaluation-agent",
+))
 
 
 def rows(name):
@@ -121,6 +126,40 @@ def task_metrics(items):
             statistics.mean(all5) if all5 else math.nan)
 
 
+def agent_data():
+    path = Path("resultats/taches.jsonl")
+    canonical = rows(path)
+    for campaign in AGENT_CAMPAIGNS:
+        manifest = document(campaign / "manifest.json")
+        if not manifest:
+            continue
+        if canonical:
+            source = canonical[0]
+            if (source.get("modele"), source.get("protocole")) == (manifest["model"], manifest["protocole"]):
+                return path, canonical, manifest, document(campaign / "environnement.json")
+        else:
+            candidate = campaign / "taches.jsonl"
+            if sample := rows(candidate):
+                return candidate, sample, manifest, document(campaign / "environnement.json")
+    return path, canonical, {}, {}
+
+
+def matched_campaigns(first, first_manifest, second, second_manifest):
+    ignored = {"model", "model_ollama"}
+    if not first_manifest or not second_manifest:
+        return False
+    first_protocol = {key: value for key, value in first_manifest.items() if key not in ignored}
+    second_protocol = {key: value for key, value in second_manifest.items() if key not in ignored}
+    if first_protocol != second_protocol or len(first) != 225 or len(second) != 225:
+        return False
+    configs = {"llm_seul", "rag_un_coup", "agent"}
+    expected = {(tid, config, seed) for tid in second_manifest["taches"] for config in configs
+                for seed in range(1, second_manifest["essais_par_tache"] + 1)}
+    first_trials = {(r["tid"], r["config"], r["essai"]) for r in first}
+    second_trials = {(r["tid"], r["config"], r["essai"]) for r in second}
+    return len(expected) == 225 and first_trials == second_trials == expected
+
+
 class Page:
     """Compose du texte vectoriel en A4 avec une transcription Markdown."""
 
@@ -128,7 +167,8 @@ class Page:
         self.number = number
         self.y = 55
         self.svg = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}pt" height="{H}pt" viewBox="0 0 {W} {H}">',
+            f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'width="{W}pt" height="{H}pt" viewBox="0 0 {W} {H}">',
             '<title>VérifDoc · Rapport du groupe 4</title>',
         ]
         self.md = [f"# {heading}", ""]
@@ -164,6 +204,13 @@ class Page:
             self.draw(LEFT, self.y, line, size, MUTED if small else INK)
             self.y += leading
         self.y += 9
+
+    def link(self, label, url):
+        self.svg.append(f'<a xlink:href="{escape(url, quote=True)}">')
+        self.draw(LEFT, self.y, label, 8.5, TEAL)
+        self.svg.append('</a>')
+        self.md.extend([f"[{label}]({url})", ""])
+        self.y += 21.3
 
     def table(self, headers, data, widths):
         if not data:
@@ -249,17 +296,11 @@ def build_report(revision, tag):
     generations = rows("resultats/generation.jsonl")
     dec = rows("resultats/decodage.jsonl")
     quant = rows("resultats/quantification.jsonl")
-    task_path = "resultats/taches.jsonl"
-    task_results = rows(task_path)
-    agent_path = Path("resultats/evaluation-agent-v5")
-    agent_manifest = document(str(agent_path / "manifest.json"))
+    task_path, task_results, agent_manifest, agent_environment = agent_data()
+    qwen_4b_manifest = document("resultats/evaluation-agent-v5/manifest.json")
+    qwen_4b_rows = rows("resultats/evaluation-agent-v5/taches.jsonl")
     historical_manifest = document("resultats/evaluation-agent/manifest.json")
     historical_agent = rows("resultats/evaluation-agent/taches.jsonl")
-    if not task_results:
-        task_path = str(agent_path / "taches.jsonl")
-        task_results = rows(task_path)
-    elif task_results[0].get("protocole") != agent_manifest.get("protocole"):
-        agent_manifest = historical_manifest
     replay = document("resultats/rejeu_agent.json")
     formats = rows("resultats/format.jsonl")
     defenses = rows("resultats/attaques.jsonl")
@@ -275,8 +316,10 @@ def build_report(revision, tag):
     p = Page(1, "Groupe 4  /  Projet universitaire  /  Décembre 2026", "VérifDoc")
     p.paragraph("Assistant local de documentation pour NetworkX 3.7")
     p.paragraph("Colin GHANEM · Mohammad SWAYDAN · Hassan HUSSEIN DIT SAFADI")
-    p.paragraph("Dépôt public  https://github.com/LouiZz04/TITAN-RAG-AGENT")
-    p.paragraph("Révision de départ  " + (revision or "indisponible"), small=True)
+    p.link(f"Dépôt public · {REPO_URL}", REPO_URL)
+    if not tag:
+        p.link("Branche publique du dossier technique · colin/verifdoc-rendu", PILOT_BRANCH_URL)
+    p.paragraph("Révision des données et du code  " + (revision or "indisponible"), small=True)
     p.paragraph("Commit du tag v1.0  " + (tag or "aucun tag v1.0 dans la copie au moment de la génération"), small=True)
     p.title("1. Résumé")
     p.paragraph("VérifDoc associe une recherche documentaire, un modèle local et une exécution Python isolée. "
@@ -288,7 +331,7 @@ def build_report(revision, tag):
         if doc_qwen:
             summary.append(("Tokenisation Qwen3", nfmt(doc_qwen["tokens_par_mot"]) + " tokens/mot sur les docstrings enregistrées"))
     if demo.get("all_checks_passed"):
-        summary.append(("Démonstration guidée", f'{demo["calls"]} appels réels, rejeu donnant {demo["replay"]["stdout"].strip()}'))
+        summary.append(("Démonstration historique", f'{demo["calls"]} appels réels, rejeu donnant {demo["replay"]["stdout"].strip()}'))
     search_scores = []
     for config, sample in group(retrieval, "config").items():
         count, _, at5, mrr = retrieval_metrics(sample, questions)
@@ -299,7 +342,7 @@ def build_report(revision, tag):
         summary.append(("Recherche sur le pilote", f"{pct(best_at5)} au rappel@5 avec {best_conf}"))
     if task_results:
         count = sum(r.get("reussi") is True for r in task_results)
-        summary.append(("Banc de tâches", f"{count}/{len(task_results)} essais réussis"))
+        summary.append(("Banc de tâches", f"{count}/{len(task_results)} essais réussis · {agent_manifest.get('model', 'modèle non identifié')}"))
     p.table(["Repère", "Résultat observé"], summary, [205, 298])
     approvals = sum(bool(q.get("verifie_par")) for q in questions.values())
     needs_review = (
@@ -313,6 +356,12 @@ def build_report(revision, tag):
         p.paragraph("Dossier technique provisoire. Les métriques sur les propositions non validées servent à "
                     "éprouver le pipeline. Les auteurs doivent compléter les exigences de rédaction personnelle, "
                     "de relecture, de jugement d’exactitude et de signature avant le rendu académique.")
+    if agent_environment.get("gpu") and agent_environment.get("vram"):
+        hardware = f"Banc local sur {agent_environment['gpu']} ({agent_environment['vram']} de mémoire vidéo)."
+        if agent_environment.get("couches_gpu") and agent_environment.get("contexte_jetons"):
+            hardware += (f" Ollama {agent_environment['version_ollama']}, {agent_environment['couches_gpu']} couches "
+                         f"sur le GPU, contexte de {agent_environment['contexte_jetons']} jetons, une requête à la fois.")
+        p.paragraph(hardware, small=True)
     p.paragraph("Proposition technique à discuter par le trinôme. Utiliser la recherche avec citations pour "
                 "orienter vers une API, puis réserver l’exécution aux exemples isolés sous contrôle humain.")
     pages.append(p)
@@ -510,6 +559,10 @@ def build_report(revision, tag):
     p.paragraph("La comparaison utilise les mêmes questions et un modèle local. Le RAG remet "
                 "au modèle des passages numérotés. La configuration sans RAG fournit la question "
                 "sans les extraits. Les données du pilote attendent toujours leur validation humaine.")
+    generation_models = sorted({row["modele"] for row in generations if row.get("modele")})
+    if generation_models:
+        p.paragraph("Modèle utilisé pour les questions documentaires · " + ", ".join(generation_models)
+                    + ". La page suivante présente le banc de code.", small=True)
     gen_table, gen_detail = [], []
     invented_cases = []
     for config, sample in group(generations, "config").items():
@@ -578,7 +631,7 @@ def build_report(revision, tag):
                     small=True)
     p.title("Comparaison des modes")
     search_method = agent_manifest.get("search", {}).get("options", {}).get("config", "bm25_fenetre")
-    model_name = agent_manifest.get("model", "qwen3:1.7b-q4_K_M")
+    model_name = agent_manifest.get("model", "non identifié")
     p.paragraph(f"Modèle {model_name}, recherche {search_method}, trois passages en mode RAG.",
                 small=True)
     agent_table = []
@@ -622,12 +675,22 @@ def build_report(revision, tag):
     p.paragraph("Cette liste sert de point de départ à l’analyse personnelle. Les observations proviennent "
                 "des sorties enregistrées. Les auteurs doivent examiner chaque cas, établir sa cause et "
                 "vérifier ou argumenter une correction avant de signer l’analyse.")
-    if historical_agent and agent_manifest.get("protocole") != historical_manifest.get("protocole"):
+    if historical_agent and agent_manifest and agent_manifest.get("protocole") != historical_manifest.get("protocole"):
         before = sum(r.get("reussi") is True for r in historical_agent)
-        after = sum(r.get("reussi") is True for r in task_results)
-        p.paragraph(f"Campagne initiale Qwen3 1,7B : {before}/{len(historical_agent)} réussites. "
-                    f"Campagne révisée : {after}/{len(task_results)}. Le modèle, la recherche et le "
-                    "protocole de réponse ont changé ensemble. Les deux campagnes sont conservées.", small=True)
+        p.paragraph(f"Banc initial Qwen3 1,7B · {before}/{len(historical_agent)} réussites. La recherche et le "
+                    "protocole de réponse ont changé après ce banc, en plus du modèle.", small=True)
+    if (agent_manifest.get("model") == "qwen3:8b-q4_K_M"
+            and matched_campaigns(qwen_4b_rows, qwen_4b_manifest, task_results, agent_manifest)):
+        counts = []
+        for config, label in (("llm_seul", "LLM seul"), ("rag_un_coup", "RAG"), ("agent", "agent")):
+            values = [sum(r["config"] == config and r["reussi"] is True for r in batch)
+                      for batch in (qwen_4b_rows, task_results)]
+            counts.append(f"{label} {values[0]}/75 → {values[1]}/75")
+        latencies = [nfmt(median(r["latence_s"] for r in batch), 1) for batch in (qwen_4b_rows, task_results)]
+        p.paragraph("Qwen3 4B → 8B, à protocole identique sur les 225 essais du pilote. "
+                    + ", ".join(counts)
+                    + f". La latence médiane tous modes passe de {latencies[0]} à {latencies[1]} s. "
+                    "Cette mesure porte sur les tâches et graines retenues.", small=True)
     one_shot_rag = [r for r in historical_agent if r["config"] == "rag_un_coup"]
     if one_shot_rag:
         rejected = sum(r.get("agent_status") == "invalid_final" for r in one_shot_rag)
@@ -697,7 +760,8 @@ def build_report(revision, tag):
         "python verifier_depot.py .",
     ):
         p.paragraph(cmd, small=True)
-    same_replay = (agent_manifest.get("protocole") == replay.get("protocole")
+    same_replay = (agent_manifest and agent_manifest.get("model") == replay.get("modele")
+                   and agent_manifest.get("protocole") == replay.get("protocole")
                    and agent_manifest.get("tasks_sha256") == replay.get("empreinte_taches"))
     if same_replay and replay.get("total") == len(task_results) and task_results:
         p.paragraph(f"Le rejeu local a comparé les verdicts de {replay['rejoues']} sorties avec code. "

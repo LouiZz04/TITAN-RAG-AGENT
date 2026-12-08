@@ -11,7 +11,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
-from verifdoc.agent import Ollama, SYSTEM, run_agent
+from verifdoc.agent import DEFAULT_AGENT_MODEL, Ollama, SYSTEM, run_agent
 from verifdoc.sandbox import Sandbox, check_solution
 from verifdoc.search import load_search
 from verifdoc.tools import ToolRouter, check_version
@@ -306,7 +306,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--taches', type=Path, default=Path('data/taches.jsonl'))
     parser.add_argument('--recherche', default='config/recherche-agent-symbole.json')
-    parser.add_argument('--sortie', type=Path, default=Path('resultats/evaluation-agent-v5'))
+    parser.add_argument('--sortie', type=Path, default=Path('resultats/evaluation-agent-v6'),
+                        help='Dossier de la campagne (défaut : %(default)s)')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--executer', action='store_true')
     mode.add_argument('--rejouer', action='store_true')
@@ -315,7 +316,7 @@ def main():
     parser.add_argument('--autoriser-provisoire', action='store_true')
     parser.add_argument('--autoriser-partiel', action='store_true')
     parser.add_argument('--port', type=int, default=11434)
-    parser.add_argument('--model', default='qwen3:4b-q4_K_M')
+    parser.add_argument('--model', default=DEFAULT_AGENT_MODEL, help='Modèle Ollama local (défaut : %(default)s)')
     parser.add_argument('--essais', type=int, choices=range(1, 6), default=5)
     parser.add_argument('--limite', type=int, choices=range(1, 16))
     parser.add_argument('--max-steps', type=int, choices=range(1, 13), default=4)

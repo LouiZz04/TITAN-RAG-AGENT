@@ -19,3 +19,5 @@ Les propositions de questions et les tests de pilotage conservent leur provenanc
 Le 8 décembre, Codex a repris les mesures locales, ajouté les étiquettes courtes dans le banc de génération pour recueillir les citations du modèle et vérifié la concordance du rejeu isolé. Les réponses et leurs sources sont conservées pour la relecture du trinôme. Aucun jugement humain n'a été ajouté automatiquement.
 
 Codex a aussi aidé à diagnostiquer les échecs du premier banc de code et à corriger le budget de sortie de l'outil de recherche et la finalisation. Le banc révisé utilise Qwen3 4B en local. Les deux campagnes et leurs protocoles sont conservés. Les tests de tâches du pilote sont restés identiques pendant la comparaison.
+
+Codex a aidé à mesurer Qwen3 8B sur le même jeu de tâches, à vérifier ses traces et à intégrer les mesures au rapport. Le passage au 8B concerne l'assistant et le banc de code. Les mesures d'autres lots gardent leur provenance et leurs modèles d'origine.

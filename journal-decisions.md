@@ -59,3 +59,7 @@ Conserver les 300 essais de décodage et les 225 essais agent déjà enregistré
 ## 2026-12-08 · Révision du banc de code après le pilote
 
 Conserver la campagne Qwen3 1,7B et ses rejets. Les premières traces de vérification ont montré des réponses RAG sans identifiant de citation et des recherches rejetées lorsque la sortie de l’outil dépassait son budget. Le banc révisé limite les extraits, réserve le dernier tour de l’agent à la réponse et contraint le champ source aux identifiants réellement fournis. Comparer les trois modes avec Qwen3 4B, sur les mêmes énoncés, assertions et graines. Le changement de modèle, de classement et de protocole entre campagnes empêche d’attribuer l’écart à un seul facteur.
+
+## 2026-12-08 · Comparaison appariée Qwen3 4B et 8B
+
+Le 8B quantifié Q4_K_M tient sur la RTX 3070 Laptop (8 Gio) avec un contexte de 4 096 jetons. Étendre l'essai exploratoire sur une graine à cinq graines. Garder les 45 lignes et traces existantes après vérification de leur manifeste, puis lancer les quatre graines restantes avec les mêmes tests, prompts, paramètres et configuration de recherche que le 4B. Conserver les deux campagnes complètes séparément. Traiter le premier essai comme un choix de configuration assisté par les données pilotes.

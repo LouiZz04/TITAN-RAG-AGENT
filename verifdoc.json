@@ -30,6 +30,14 @@
     },
     {
       "role": "agent",
+      "nom": "qwen3:8b-q4_K_M",
+      "source": "https://ollama.com/library/qwen3:8b-q4_K_M",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts",
+      "quantification": "Q4_K_M"
+    },
+    {
+      "role": "agent_reference",
       "nom": "qwen3:4b-q4_K_M",
       "source": "https://ollama.com/library/qwen3:4b-q4_K_M",
       "licence": "Apache-2.0",

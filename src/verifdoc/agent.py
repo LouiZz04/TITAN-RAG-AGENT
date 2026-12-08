@@ -12,6 +12,8 @@ from .tools import TOOLS, ToolRouter, check_version
 from .sandbox import Sandbox
 from .search import load_search
 
+DEFAULT_AGENT_MODEL = 'qwen3:8b-q4_K_M'
+
 SYSTEM = '''Tu es VérifDoc. Réponds en français sur NetworkX 3.7, uniquement
 networkx.algorithms.shortest_paths et networkx.algorithms.flow. Utilise les outils
 pour chercher des preuves, vérifier les signatures et exécuter tes propres essais.
@@ -208,7 +210,7 @@ def main():
     questions.add_argument('--question-file', type=Path)
     parser.add_argument('--recherche', default='config/recherche-agent-symbole.json')
     parser.add_argument('--trace', type=Path, help='Fichier JSONL à créer (défaut : trace horodatée dans .cache)')
-    parser.add_argument('--model', default='qwen3:4b-q4_K_M')
+    parser.add_argument('--model', default=DEFAULT_AGENT_MODEL, help='Modèle Ollama local (défaut : %(default)s)')
     parser.add_argument('--port', type=int, default=11434)
     parser.add_argument('--max-steps', type=int, default=6)
     args = parser.parse_args()

@@ -22,13 +22,13 @@ python verifier_depot.py .
 python scripts/reproduire.py --rapide
 ```
 
-Pour ouvrir l'assistant, démarrer Ollama, télécharger Qwen3 4B et poser une
+Pour ouvrir l'assistant, démarrer Ollama, télécharger Qwen3 8B et poser une
 question depuis la racine du projet. Sans `--trace`, la commande crée une trace
 horodatée dans `.cache/trajectoires/`.
 
 ```bash
-ollama pull qwen3:4b-q4_K_M
-python main.py --question "Quelle est la signature de maximum_flow ?"
+ollama pull qwen3:8b-q4_K_M
+python main.py --question "Utilise l’outil signature pour donner la signature de networkx.algorithms.flow.maximum_flow."
 ```
 
 La reproduction complète relance les expériences, sous réserve de disposer des
@@ -43,7 +43,7 @@ et les polices Noto Sans et Noto Serif.
 python -m pip install -r requirements-experiences.txt
 ollama pull qwen3:1.7b-q4_K_M
 ollama pull qwen3:1.7b-q8_0
-ollama pull qwen3:4b-q4_K_M
+ollama pull qwen3:8b-q4_K_M
 python scripts/reproduire.py --complet
 python rapport/generer.py
 ```
@@ -128,14 +128,20 @@ Les mesures de sécurité actuelles portent sur des contrôles synthétiques des
 défenses. Le taux de succès avant/après contre le modèle reste à mesurer pour
 le lot 6. Conserver cette limite explicite dans le rapport.
 
-La première campagne de code (Qwen3 1,7B) reste dans
-[`resultats/evaluation-agent/`](resultats/evaluation-agent/). La comparaison
-révisée utilise le même modèle Qwen3 4B dans ses trois modes, avec une sélection
-structurée des citations, des passages plus courts en sortie d'outil et la
-dernière étape réservée à la réponse. Son manifeste et ses traces se trouvent
-dans [`resultats/evaluation-agent-v5/`](resultats/evaluation-agent-v5/).
-Le changement de plusieurs paramètres entre ces deux campagnes empêche
-d'attribuer l'écart de résultat à la taille du modèle seule.
+Le banc de code principal utilise Qwen3 8B Q4_K_M, avec les mêmes quinze tâches,
+cinq graines et réglages que la campagne Qwen3 4B. Les manifestes et les traces
+des trois modes se trouvent dans
+[`resultats/evaluation-agent-v6/`](resultats/evaluation-agent-v6/) pour le 8B et
+[`resultats/evaluation-agent-v5/`](resultats/evaluation-agent-v5/) pour le 4B.
+La RTX 3070 Laptop (8 Gio) a chargé les 37 couches du 8B sur le GPU avec un
+contexte de 4 096 jetons et une requête à la fois. Les lots de décodage,
+quantification, génération documentaire et LoRA conservent leurs modèles
+et protocoles consignés dans leurs propres résultats.
+
+La [campagne initiale Qwen3 1,7B](resultats/evaluation-agent/) précède les
+changements de classement documentaire, de citations et de boucle agent qui
+ont été introduits pour le 4B. La comparaison appariée 4B–8B conserve ces
+réglages et permet d'évaluer le changement de modèle sur le jeu pilote.
 
 ## Documentation du kit VérifDoc
 

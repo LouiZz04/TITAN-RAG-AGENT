@@ -1,0 +1,16 @@
+{
+  "modele": "qwen3:8b-q4_K_M",
+  "sha256_manifeste_ollama": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "version_ollama": "0.15.2",
+  "python": "3.14.10",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "vram": "8.0 GiB",
+  "moteur": "CUDA",
+  "couches_gpu": "37/37",
+  "contexte_jetons": 4096,
+  "requêtes_parallèles": 1,
+  "reprise": {
+    "essais_graine_1_conserves": 45,
+    "essais_graines_2_a_5": 180
+  }
+}

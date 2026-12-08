@@ -1,9 +1,9 @@
 {
-  "modele": "qwen3:4b-q4_K_M",
+  "modele": "qwen3:8b-q4_K_M",
   "protocole": 5,
   "empreinte_taches": "fc2d78a6547d73a24847b1c0a5311f088d6754db4e8b2949e446770390a23b8e",
   "total": 225,
-  "rejoues": 200,
-  "sans_code": 25,
+  "rejoues": 199,
+  "sans_code": 26,
   "desaccords": []
 }
