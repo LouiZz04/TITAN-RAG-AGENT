@@ -2,9 +2,9 @@
 
 ## 1. Tokenizers et versions
 
-- Bibliothèque `tokenizers` : `0.23.3` (`huggingface_hub` `2.6.0`)
-- Corpus source : `donnees/corpus` (82 symboles NetworkX 3.7 : `shortest_paths` et `flow`)
-- Source des questions françaises : échantillon de référence (15 questions FR NetworkX 3.7)
+- Bibliothèque `tokenizers` : `0.23.3` (`huggingface_hub` `2.4.0`)
+- Corpus source : `data/corpus` (82 symboles NetworkX 3.7 : `shortest_paths` et `flow`)
+- Source des questions françaises : data/questions.jsonl
 
 | Nom court | Dépôt Hugging Face | Taille vocabulaire | Rôle dans VérifDoc |
 |---|---|---:|---|
@@ -16,10 +16,10 @@
 | Tokenizer | Catégorie | Textes | Tokens | Mots | Caractères | Tokens / mot | Tokens / caractère |
 |---|---|---:|---:|---:|---:|---:|---:|
 | `qwen3-1.7b` | `docstrings_en` | 82 | 40744 | 23512 | 154705 | 1.7329 | 0.2634 |
-| `qwen3-1.7b` | `questions_fr` | 15 | 350 | 217 | 1452 | 1.6129 | 0.2410 |
+| `qwen3-1.7b` | `questions_fr` | 40 | 1125 | 657 | 4562 | 1.7123 | 0.2466 |
 | `qwen3-1.7b` | `code_python` | 132 | 8918 | 2833 | 27060 | 3.1479 | 0.3296 |
 | `smollm2-360m-instruct` | `docstrings_en` | 82 | 44722 | 23512 | 154705 | 1.9021 | 0.2891 |
-| `smollm2-360m-instruct` | `questions_fr` | 15 | 452 | 217 | 1452 | 2.0829 | 0.3113 |
+| `smollm2-360m-instruct` | `questions_fr` | 40 | 1453 | 657 | 4562 | 2.2116 | 0.3185 |
 | `smollm2-360m-instruct` | `code_python` | 132 | 10955 | 2833 | 27060 | 3.8669 | 0.4048 |
 
 ### Observations rapides
@@ -62,10 +62,10 @@ flow_val, flow_dict = nx.algorithms.flow.maximum_flow(G, 's', 't')
 
 Prompt mesuré : consigne système VérifDoc + 5 fiches complètes du corpus NetworkX (`maximum_flow`, `maximum_flow_value`, `minimum_cut`, `minimum_cut_value`, `preflow_push`) + question utilisateur française.
 
-| Tokenizer | Système | 5 passages (somme) | Question | Total prompt | % de 4 096 tokens | Marge restante sur 4 096 |
-|---|---:|---:|---:|---:|---:|---:|
-| `qwen3-1.7b` | 76 | 7165 | 49 | **7306** | 178.4 % | -3210 tokens |
-| `smollm2-360m-instruct` | 91 | 8044 | 56 | **8218** | 200.6 % | -4122 tokens |
+| Tokenizer | Système | 5 passages (somme) | Question | Total prompt | Fenêtre de travail | % de la fenêtre | Marge restante |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `qwen3-1.7b` | 76 | 7165 | 49 | **7306** | 4096 | 178.4 % | -3210 tokens |
+| `smollm2-360m-instruct` | 91 | 8044 | 56 | **8218** | 2048 | 401.3 % | -6170 tokens |
 
 ### Implication pour le découpage RAG (lot 4)
 - Avec 5 fiches entières de `networkx.algorithms.flow` (qui contiennent de longues docstrings avec exemples et références bibliographiques), le prompt dépasse déjà la fenêtre de 4 096 tokens (ou l'occupe presque entièrement).

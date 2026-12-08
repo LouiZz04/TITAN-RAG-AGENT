@@ -1,0 +1,3 @@
+modele,essais,pass@1,latence_mediane_s,tokens_s_mediens,octets_alloues,octets_vram
+qwen3:1.7b-q4_K_M,15,0.0,1.194048,219.66546905852485,1917466752,1917466752
+qwen3:1.7b-q8_0,15,0.0,1.335229,170.85681871734963,2778275968,2778275968

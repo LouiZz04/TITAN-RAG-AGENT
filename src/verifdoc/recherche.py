@@ -166,7 +166,7 @@ class IndexE5:
             ) from exc
         self._np = np
         self.passages = passages
-        self.model = SentenceTransformer(modele)
+        self.model = SentenceTransformer(modele, device="cpu")
         textes = [f"passage: {p['texte'][:1500]}" for p in passages]
         self.embs = self.model.encode(
             textes, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False

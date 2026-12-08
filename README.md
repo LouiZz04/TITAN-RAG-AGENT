@@ -2,19 +2,72 @@
 
 VérifDoc est un assistant local de documentation en français. Le groupe travaille sur NetworkX 3.7, dans les modules `networkx.algorithms.shortest_paths` et `networkx.algorithms.flow`. Les sources actives sont décrites dans [data/SOURCES.md](data/SOURCES.md).
 
-Le [manifeste](verifdoc.json) décrit le matériel de développement et les modèles prévus. La génération locale utilisera Qwen3 1,7B avec Ollama, conformément au [plan](plan/livrable-1-plan.pdf).
+Le [manifeste](verifdoc.json) décrit le matériel de développement et les modèles prévus. La génération locale utilise Qwen3 1,7B avec Ollama, conformément au [plan](plan/livrable-1-plan.pdf).
 
 - [Consignes de contribution v0.1](plan/contributions-v0.1.md)
 - [Plan du groupe](plan/livrable-1-plan.pdf)
 
-Installer la version du projet dans un environnement dédié, puis exécuter le vérificateur du kit.
+## Exécution locale et reproduction
+
+Le socle utilise NetworkX 3.7. La recherche BM25 et la reproduction rapide ne nécessitent
+aucun téléchargement de modèle. Sous Linux, l'agent requiert Bubblewrap avec les espaces
+de noms utilisateur activés et un serveur Ollama sur la boucle locale. Exécuter avec un
+compte ordinaire.
 
 ```bash
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python verifier_depot.py .
+python scripts/reproduire.py --rapide
 ```
+
+Pour exécuter la démonstration de l'agent, démarrer Ollama et télécharger Qwen3
+1.7B. Le fichier de trace doit être nouveau à chaque exécution.
+
+```bash
+ollama pull qwen3:1.7b-q4_K_M
+PYTHONPATH=src python -m verifdoc.agent --model qwen3:1.7b-q4_K_M --trace .cache/demo-agent.jsonl
+```
+
+La reproduction complète relance les expériences, sous réserve de disposer des
+modèles Ollama Q4 et Q8, des dépendances figées dans `requirements-experiences.txt`
+et d'un environnement Linux compatible avec Bubblewrap. Un build PyTorch compatible
+CUDA est requis pour reproduire l'entraînement sur GPU. Les mesures de la RTX 3070 Laptop de Colin sont
+décrites dans le rapport. La reproduction rapide utilise les mesures enregistrées
+et ne relance aucun modèle. Le générateur PDF utilise `rsvg-convert` (librsvg)
+et les polices Noto Sans et Noto Serif.
+
+```bash
+python -m pip install -r requirements-experiences.txt
+ollama pull qwen3:1.7b-q4_K_M
+ollama pull qwen3:1.7b-q8_0
+python scripts/reproduire.py --complet
+python rapport/generer.py
+```
+
+Les jeux présents sur la branche de rendu portent le statut pilote jusqu'à validation
+par le trinôme. Pour reproduire délibérément un banc pilote, ajouter
+`--autoriser-provisoire` à la commande complète. L'option de rejeu de notre
+banc utilise Bubblewrap. L'évaluateur d'origine peut recalculer les scores directement
+depuis les résultats enregistrés.
+
+```bash
+python scripts/evaluer_agent.py --rejouer --autoriser-provisoire
+```
+
+Les mesures reprennent à partir des sorties enregistrées. Après une modification
+du jeu d'évaluation, conserver les résultats pilotes dans une autre copie et
+repartir avec des sorties vides. Les scripts comparent les empreintes des entrées
+avant de reprendre les essais. L'import des jugements est décrit dans le
+[protocole de génération](resultats/protocole_recherche_generation.md).
+
+### Rendu du cours
+
+Le sujet demande le rapport PDF sur la plateforme et dans le dépôt public au tag
+`v1.0`, avec le code, les données, les résultats bruts, la reproduction, le journal,
+la déclaration IA et la fiche de contribution signée. Le PDF courant décrit l'état
+mesuré et les validations encore requises.
 
 ## Documentation du kit VérifDoc
 
@@ -139,13 +192,13 @@ python evaluer.py ppl        resultats/ppl.jsonl resultats/vrai_faux.jsonl
 python evaluer.py format     resultats/format.jsonl --bib pint
 python evaluer.py recherche  data/questions.jsonl resultats/recherche.jsonl
 python evaluer.py generation data/questions.jsonl resultats/generation.jsonl --bib pint
-python evaluer.py taches     data/taches.jsonl resultats/taches.jsonl --rejouer --k 5
+python evaluer.py taches     data/taches.jsonl resultats/taches.jsonl --k 5
 python evaluer.py attaques   data/attaques.jsonl resultats/attaques.jsonl
 python verifier_depot.py . --sortie verification.md
 ```
 
-`--rejouer` exécute du code produit par un modèle : faites-le dans votre environnement virtuel, jamais avec des
-droits administrateur. `evaluer.py` n'est pas un bac à sable ; c'est à vous d'en construire un (lot 4).
+Le rejeu du projet passe par `scripts/evaluer_agent.py --rejouer`, avec
+l'isolation Bubblewrap décrite plus haut.
 
 ## Lot de Hassan : agent et bac à sable
 

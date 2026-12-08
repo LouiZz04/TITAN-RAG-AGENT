@@ -17,6 +17,7 @@ Exécution complète (sur PC de Colin ou Colab) :
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -30,6 +31,8 @@ CORPUS_FILES = (
     "networkx.algorithms.shortest_paths.jsonl",
     "networkx.algorithms.flow.jsonl",
 )
+MODELE_SMOLLM = "HuggingFaceTB/SmolLM2-360M-Instruct"
+REVISION_SMOLLM = "a10cc1512eabd3dde888204e902eca88bddb4951"
 
 # 24 paires (vrai symbole NetworkX 3.7, nom inventé crédible) sur shortest_paths et flow
 PAIRES_VRAI_FAUX: list[tuple[str, str]] = [
@@ -94,30 +97,24 @@ def charger_corpus_textes() -> tuple[str, str, str]:
         for e in evaluer.lire_jsonl(dossier / nom):
             if e.get("doc"):
                 docs_en.append(f"{e['id']}{e.get('signature', '')}\n{e['doc']}")
-            if e.get("signature"):
-                codes_py.append(f"def {e['id'].split('.')[-1]}{e['signature']}:\n    pass")
+            extraits = []
             for l in (e.get("doc") or "").splitlines():
                 s = l.strip()
                 if s.startswith(">>> ") or s.startswith("... "):
-                    codes_py.append(s[4:])
+                    extraits.append(s[4:])
+            if extraits:
+                codes_py.append("\n".join(extraits))
 
-    # Ajoute aussi le code Python du dépôt pour dépasser largement 5 000 tokens de code
-    for py_path in sorted((RACINE / "src").rglob("*.py")) + [RACINE / "evaluer.py", RACINE / "verifier_depot.py"]:
-        if py_path.exists():
-            codes_py.append(py_path.read_text(encoding="utf-8", errors="ignore"))
-
-    # Français : rassemble les textes FR du dépôt (README, modèles, contributions, résultats md)
+    # Textes français stables du kit et des contributions, avec les questions du projet.
     fr_parts: list[str] = []
     candidats_fr = [
-        RACINE / "README.md",
         RACINE / "donnees" / "BIBLIOTHEQUES.md",
-        RACINE / "resultats" / "tokenisation.md",
     ]
     candidats_fr += sorted((RACINE / "modeles").glob("*.md"))
     candidats_fr += sorted((RACINE / "plan").rglob("*.md"))
-    candidats_fr += sorted((RACINE / "plan").rglob("*.jsonl"))
-    if (RACINE / "data" / "questions.jsonl").exists():
-        candidats_fr.append(RACINE / "data" / "questions.jsonl")
+    questions = RACINE / "data" / "questions.jsonl"
+    if questions.exists():
+        fr_parts.extend(e["question"] for e in evaluer.lire_jsonl(questions))
     for p in candidats_fr:
         if p.exists():
             fr_parts.append(p.read_text(encoding="utf-8", errors="ignore"))
@@ -167,11 +164,13 @@ def calculer_somme_logprob(
     return somme_lp, nb_tok
 
 
-def logprob_sequence_exacte(model, tokenizer, texte: str, device: str) -> tuple[float, list[dict]]:
+def logprob_sequence_exacte(
+    model, tokenizer, texte: str, device: str, debut: int = 0
+) -> tuple[float, list[dict]]:
     """Renvoie (somme_logprob, detail_par_token) pour une phrase courte (calcul manuel ou paire)."""
     import torch
 
-    enc = tokenizer(texte, return_tensors="pt", add_special_tokens=False)
+    enc = tokenizer(texte, return_tensors="pt", add_special_tokens=False, return_offsets_mapping=True)
     ids = enc["input_ids"].to(device)
     with torch.no_grad():
         logits = model(ids).logits
@@ -180,21 +179,27 @@ def logprob_sequence_exacte(model, tokenizer, texte: str, device: str) -> tuple[
     tok_lp = log_probs.gather(-1, targets.unsqueeze(-1)).squeeze(-1)[0]
     details = []
     for i in range(tok_lp.numel()):
+        if int(enc["offset_mapping"][0, i + 1, 1]) <= debut:
+            continue
         tid = int(targets[0, i].item())
         lp = float(tok_lp[i].item())
         details.append({"token": tokenizer.decode([tid]), "token_id": tid, "logprob": lp, "prob": math.exp(lp)})
-    return float(tok_lp.sum().item()), details
+    return sum(token["logprob"] for token in details), details
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--verifier-paires", action="store_true", help="Vérifie les 24 paires sous NetworkX 3.7 sans PyTorch")
-    ap.add_argument("--modele", default="HuggingFaceTB/SmolLM2-360M-Instruct")
+    ap.add_argument("--modele", default=MODELE_SMOLLM)
+    ap.add_argument("--modele-local", type=Path, help="Copie locale du modèle indiqué par --modele")
+    ap.add_argument("--revision", help="Révision du dépôt de modèles")
+    ap.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     ap.add_argument("--max-tokens", type=int, default=6500, help="Nombre cible de tokens par catégorie (≥ 5000)")
     ap.add_argument("--sortie-ppl", type=Path, default=Path("resultats/ppl.jsonl"))
     ap.add_argument("--sortie-vf", type=Path, default=Path("resultats/vrai_faux.jsonl"))
     ap.add_argument("--sortie-manuel", type=Path, default=Path("resultats/ppl_detail_manuel.json"))
     a = ap.parse_args()
+    revision = a.revision or (REVISION_SMOLLM if a.modele == MODELE_SMOLLM else None)
 
     if a.verifier_paires:
         return verifier_paires()
@@ -202,11 +207,12 @@ def main() -> int:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = ("cuda" if torch.cuda.is_available() else "cpu") if a.device == "auto" else a.device
     dtype = torch.bfloat16 if device == "cuda" else torch.float32
     print(f"Chargement de {a.modele} sur {device} ({dtype})...")
-    tok = AutoTokenizer.from_pretrained(a.modele)
-    model = AutoModelForCausalLM.from_pretrained(a.modele, torch_dtype=dtype).to(device)
+    source = str(a.modele_local) if a.modele_local else a.modele
+    tok = AutoTokenizer.from_pretrained(source, revision=revision)
+    model = AutoModelForCausalLM.from_pretrained(source, revision=revision, torch_dtype=dtype).to(device)
     model.eval()
 
     doc_en, fr_txt, code_py = charger_corpus_textes()
@@ -220,22 +226,31 @@ def main() -> int:
             print(f"[{cat}] tokens={ntok}, somme_logprob={slp:.2f}, ppl={ppl:.3f}")
             f.write(
                 json.dumps(
-                    {"modele": a.modele, "categorie": cat, "nb_tokens": ntok, "somme_logprob": slp},
+                    {
+                        "modele": a.modele, "revision": revision, "device": device,
+                        "categorie": cat, "nb_tokens": ntok, "somme_logprob": slp,
+                        "sha256_texte": hashlib.sha256(texte.encode("utf-8")).hexdigest(),
+                    },
                     ensure_ascii=False,
                 )
                 + "\n"
             )
 
+    a.sortie_vf.parent.mkdir(parents=True, exist_ok=True)
+    if verifier_paires():
+        return 1
     with open(a.sortie_vf, "w", encoding="utf-8") as f:
         for vrai, faux in PAIRES_VRAI_FAUX:
-            p_v = f"In NetworkX 3.7, call `{vrai}` to solve the graph problem."
-            p_f = f"In NetworkX 3.7, call `{faux}` to solve the graph problem."
-            lp_v, _ = logprob_sequence_exacte(model, tok, p_v, device)
-            lp_f, _ = logprob_sequence_exacte(model, tok, p_f, device)
+            prefixe = "In NetworkX 3.7, call `"
+            lp_v, tokens_v = logprob_sequence_exacte(model, tok, prefixe + vrai, device, len(prefixe))
+            lp_f, tokens_f = logprob_sequence_exacte(model, tok, prefixe + faux, device, len(prefixe))
             nom_paire = f"{vrai.split('.')[-1]}/{faux.split('.')[-1]}"
             f.write(
                 json.dumps(
-                    {"modele": a.modele, "paire": nom_paire, "logprob_vrai": lp_v, "logprob_faux": lp_f},
+                    {
+                        "modele": a.modele, "paire": nom_paire, "logprob_vrai": lp_v, "logprob_faux": lp_f,
+                        "nb_tokens_vrai": len(tokens_v), "nb_tokens_faux": len(tokens_f),
+                    },
                     ensure_ascii=False,
                 )
                 + "\n"
@@ -243,6 +258,9 @@ def main() -> int:
 
     slp_m, details_m = logprob_sequence_exacte(model, tok, TEXTE_CALCUL_MANUEL, device)
     n_m = len(details_m)
+    trois = details_m[:3]
+    slp_trois = sum(t["logprob"] for t in trois)
+    a.sortie_manuel.parent.mkdir(parents=True, exist_ok=True)
     a.sortie_manuel.write_text(
         json.dumps(
             {
@@ -253,6 +271,11 @@ def main() -> int:
                 "nll_moyenne": -slp_m / n_m,
                 "perplexite": math.exp(-slp_m / n_m),
                 "tokens": details_m,
+                "echantillon_3_tokens": {
+                    "tokens": trois,
+                    "somme_logprob": slp_trois,
+                    "perplexite": math.exp(-slp_trois / len(trois)),
+                },
             },
             ensure_ascii=False,
             indent=2,

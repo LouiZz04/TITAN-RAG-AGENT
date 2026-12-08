@@ -1,0 +1,74 @@
+{
+  "modele": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "nb_train_exemples": 135,
+  "nb_corpus_train": 150,
+  "nb_val_exemples": 15,
+  "nb_test_exemples": 30,
+  "seed": 42,
+  "indices_validation": [
+    0,
+    38,
+    39,
+    40,
+    61,
+    63,
+    65,
+    75,
+    85,
+    95,
+    109,
+    130,
+    133,
+    134,
+    141
+  ],
+  "troncature_contexte_train": 0,
+  "troncature_contexte_val": 0,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "max_length": 448,
+  "epochs": 3,
+  "lr": 0.0002,
+  "parametres_entrainables": 819200,
+  "parametres_formule": [
+    {
+      "projection": "q_proj",
+      "d_in": 960,
+      "d_out": 960,
+      "matrices": 32,
+      "parametres": 491520
+    },
+    {
+      "projection": "v_proj",
+      "d_in": 960,
+      "d_out": 320,
+      "matrices": 32,
+      "parametres": 327680
+    }
+  ],
+  "parametres_formule_total": 819200,
+  "parametres_totaux": 362640320,
+  "pourcentage_entrainable": 0.2259,
+  "pertes": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0386,
+      "val_loss": 0.8639
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6935,
+      "val_loss": 0.6654
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5544,
+      "val_loss": 0.5926
+    }
+  ],
+  "duree_s": 42.58,
+  "pic_vram_mio": 1416.1
+}

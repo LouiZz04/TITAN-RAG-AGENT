@@ -1,0 +1,40 @@
+{
+  "qwen3-1.7b": {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "vocab": 151669,
+    "ctx_prevu": 4096,
+    "tok_sys": 76,
+    "tok_passages": [
+      1651,
+      1308,
+      1493,
+      1341,
+      1372
+    ],
+    "tok_passages_somme": 7165,
+    "tok_q": 49,
+    "tok_total": 7306,
+    "pct_4096": 178.369140625,
+    "pct_ctx": 178.369140625
+  },
+  "smollm2-360m-instruct": {
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "vocab": 49152,
+    "ctx_prevu": 2048,
+    "tok_sys": 91,
+    "tok_passages": [
+      1865,
+      1466,
+      1670,
+      1501,
+      1542
+    ],
+    "tok_passages_somme": 8044,
+    "tok_q": 56,
+    "tok_total": 8218,
+    "pct_4096": 200.634765625,
+    "pct_ctx": 401.26953125
+  }
+}

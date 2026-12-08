@@ -1,0 +1,202 @@
+{
+  "modele": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "texte": "In NetworkX, networkx.algorithms.flow.maximum_flow computes the maximum flow between a source and a sink using edge capacities.",
+  "nb_tokens_predits": 28,
+  "somme_logprob": -73.34415131807327,
+  "nll_moyenne": 2.619433975645474,
+  "perplexite": 13.72795103093672,
+  "tokens": [
+    {
+      "token": " Network",
+      "token_id": 8621,
+      "logprob": -15.300065994262695,
+      "prob": 2.2660305778138186e-07
+    },
+    {
+      "token": "X",
+      "token_id": 72,
+      "logprob": -4.469293117523193,
+      "prob": 0.011455410618174542
+    },
+    {
+      "token": ",",
+      "token_id": 28,
+      "logprob": -1.3950809240341187,
+      "prob": 0.24781298152960818
+    },
+    {
+      "token": " network",
+      "token_id": 3082,
+      "logprob": -5.811980247497559,
+      "prob": 0.0029915002920799898
+    },
+    {
+      "token": "x",
+      "token_id": 104,
+      "logprob": -3.1982803344726562,
+      "prob": 0.04083236164193465
+    },
+    {
+      "token": ".",
+      "token_id": 30,
+      "logprob": -0.3277798593044281,
+      "prob": 0.7205216183778941
+    },
+    {
+      "token": "alg",
+      "token_id": 12287,
+      "logprob": -4.168631553649902,
+      "prob": 0.015473420187780817
+    },
+    {
+      "token": "orithms",
+      "token_id": 30621,
+      "logprob": -0.08801252394914627,
+      "prob": 0.9157494078524934
+    },
+    {
+      "token": ".",
+      "token_id": 30,
+      "logprob": -0.021448679268360138,
+      "prob": 0.9787797078709283
+    },
+    {
+      "token": "flow",
+      "token_id": 4620,
+      "logprob": -3.303452968597412,
+      "prob": 0.0367560306084279
+    },
+    {
+      "token": ".",
+      "token_id": 30,
+      "logprob": -1.4120008945465088,
+      "prob": 0.24365526658726927
+    },
+    {
+      "token": "maximum",
+      "token_id": 30898,
+      "logprob": -6.215313911437988,
+      "prob": 0.0019985888720232352
+    },
+    {
+      "token": "_",
+      "token_id": 79,
+      "logprob": -0.05436297878623009,
+      "prob": 0.947088271151989
+    },
+    {
+      "token": "flow",
+      "token_id": 4620,
+      "logprob": -0.03377797082066536,
+      "prob": 0.9667861355417297
+    },
+    {
+      "token": " computes",
+      "token_id": 35864,
+      "logprob": -3.5677847862243652,
+      "prob": 0.028218294049086205
+    },
+    {
+      "token": " the",
+      "token_id": 260,
+      "logprob": -0.5272818803787231,
+      "prob": 0.5902070447250612
+    },
+    {
+      "token": " maximum",
+      "token_id": 5428,
+      "logprob": -0.1289709210395813,
+      "prob": 0.878999525566364
+    },
+    {
+      "token": " flow",
+      "token_id": 1874,
+      "logprob": -0.1756351888179779,
+      "prob": 0.8389239763662859
+    },
+    {
+      "token": " between",
+      "token_id": 826,
+      "logprob": -1.7744280099868774,
+      "prob": 0.1695804200704286
+    },
+    {
+      "token": " a",
+      "token_id": 253,
+      "logprob": -2.2418606281280518,
+      "prob": 0.10626060885361699
+    },
+    {
+      "token": " source",
+      "token_id": 2257,
+      "logprob": -2.743514060974121,
+      "prob": 0.06434384096796816
+    },
+    {
+      "token": " and",
+      "token_id": 284,
+      "logprob": -1.378657579421997,
+      "prob": 0.251916504071813
+    },
+    {
+      "token": " a",
+      "token_id": 253,
+      "logprob": -0.9956351518630981,
+      "prob": 0.3694886885701649
+    },
+    {
+      "token": " sink",
+      "token_id": 14864,
+      "logprob": -1.3324806690216064,
+      "prob": 0.2638219938376729
+    },
+    {
+      "token": " using",
+      "token_id": 1015,
+      "logprob": -2.7823078632354736,
+      "prob": 0.06189549607573703
+    },
+    {
+      "token": " edge",
+      "token_id": 5595,
+      "logprob": -6.118224620819092,
+      "prob": 0.0022023625227757565
+    },
+    {
+      "token": " capacities",
+      "token_id": 19233,
+      "logprob": -3.219057559967041,
+      "prob": 0.0399927312565593
+    },
+    {
+      "token": ".",
+      "token_id": 30,
+      "logprob": -0.5588304400444031,
+      "prob": 0.5718775179185259
+    }
+  ],
+  "echantillon_3_tokens": {
+    "tokens": [
+      {
+        "token": " Network",
+        "token_id": 8621,
+        "logprob": -15.300065994262695,
+        "prob": 2.2660305778138186e-07
+      },
+      {
+        "token": "X",
+        "token_id": 72,
+        "logprob": -4.469293117523193,
+        "prob": 0.011455410618174542
+      },
+      {
+        "token": ",",
+        "token_id": 28,
+        "logprob": -1.3950809240341187,
+        "prob": 0.24781298152960818
+      }
+    ],
+    "somme_logprob": -21.164440035820007,
+    "perplexite": 1158.421226301229
+  }
+}

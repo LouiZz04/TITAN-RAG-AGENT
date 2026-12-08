@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="305" viewBox="0 0 660 305">
+<rect width="660" height="305" fill="#ffffff"/>
+<g font-family="sans-serif" font-size="12" fill="#193044">
+<text x="20" y="24" font-size="17" font-weight="bold">Rappel selon le nombre de passages retenus</text>
+<text x="345" y="292" text-anchor="middle">k (passages)</text>
+<text x="18" y="155" text-anchor="middle" transform="rotate(-90 18 155)">Rappel</text>
+<path d="M75 244.0H625" stroke="#dbe4e9"/>
+<text x="68" y="248.0" text-anchor="end">0.00</text>
+<path d="M75 199.5H625" stroke="#dbe4e9"/>
+<text x="68" y="203.5" text-anchor="end">0.25</text>
+<path d="M75 155.0H625" stroke="#dbe4e9"/>
+<text x="68" y="159.0" text-anchor="end">0.50</text>
+<path d="M75 110.5H625" stroke="#dbe4e9"/>
+<text x="68" y="114.5" text-anchor="end">0.75</text>
+<path d="M75 66.0H625" stroke="#dbe4e9"/>
+<text x="68" y="70.0" text-anchor="end">1.00</text>
+<text x="82.0" y="264" text-anchor="middle">1</text>
+<text x="198.66666666666669" y="264" text-anchor="middle">3</text>
+<text x="315.33333333333337" y="264" text-anchor="middle">5</text>
+<text x="607.0" y="264" text-anchor="middle">10</text>
+<polyline points="82.0,146.90909090909093 198.66666666666669,92.96969696969697 315.33333333333337,92.96969696969697 607.0,82.18181818181819" fill="none" stroke="#00756f" stroke-width="2"/>
+<circle cx="82.0" cy="146.90909090909093" r="3.6" fill="#00756f"/>
+<circle cx="198.66666666666669" cy="92.96969696969697" r="3.6" fill="#00756f"/>
+<circle cx="315.33333333333337" cy="92.96969696969697" r="3.6" fill="#00756f"/>
+<circle cx="607.0" cy="82.18181818181819" r="3.6" fill="#00756f"/>
+<text x="350" y="48" fill="#00756f">rrf_symbole</text>
+<polyline points="82.0,125.33333333333334 198.66666666666669,98.36363636363635 315.33333333333337,98.36363636363635 607.0,92.96969696969697" fill="none" stroke="#97531b" stroke-width="2"/>
+<circle cx="82.0" cy="125.33333333333334" r="3.6" fill="#97531b"/>
+<circle cx="198.66666666666669" cy="98.36363636363635" r="3.6" fill="#97531b"/>
+<circle cx="315.33333333333337" cy="98.36363636363635" r="3.6" fill="#97531b"/>
+<circle cx="607.0" cy="92.96969696969697" r="3.6" fill="#97531b"/>
+<text x="450" y="48" fill="#97531b">bm25_symbole</text>
+<polyline points="82.0,184.66666666666669 198.66666666666669,141.5151515151515 315.33333333333337,103.75757575757575 607.0,87.57575757575756" fill="none" stroke="#384f8d" stroke-width="2"/>
+<circle cx="82.0" cy="184.66666666666669" r="3.6" fill="#384f8d"/>
+<circle cx="198.66666666666669" cy="141.5151515151515" r="3.6" fill="#384f8d"/>
+<circle cx="315.33333333333337" cy="103.75757575757575" r="3.6" fill="#384f8d"/>
+<circle cx="607.0" cy="87.57575757575756" r="3.6" fill="#384f8d"/>
+<text x="550" y="48" fill="#384f8d">e5_symbole</text>
+</g></svg>

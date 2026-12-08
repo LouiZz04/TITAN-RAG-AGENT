@@ -41,8 +41,13 @@ def validate_final(content, passage_ids):
 
 
 class Ollama:
-    def __init__(self, model='qwen3:1.7b'):
+    def __init__(self, model='qwen3:1.7b', port=11434, num_predict=1024, num_ctx=4096):
+        if type(port) is not int or not 1 <= port <= 65535:
+            raise ValueError('Port Ollama local invalide')
         self.model = model
+        self.endpoint = f'http://127.0.0.1:{port}/api/chat'
+        self.num_predict = num_predict
+        self.num_ctx = num_ctx
         self.temperature = 0
         self.seed = 0
         self.last_metrics = {}
@@ -60,10 +65,11 @@ class Ollama:
 
     def _request(self, messages, tools, final_format=False):
         payload = {'model': self.model, 'messages': messages, 'stream': False, 'think': False,
-                   'tools': tools, 'options': {'temperature': self.temperature, 'seed': self.seed, 'num_ctx': 4096, 'num_predict': 1024}}
+                   'tools': tools, 'options': {'temperature': self.temperature, 'seed': self.seed,
+                                               'num_ctx': self.num_ctx, 'num_predict': self.num_predict}}
         if final_format:
             payload['format'] = FINAL_SCHEMA
-        request = urllib.request.Request('http://127.0.0.1:11434/api/chat',
+        request = urllib.request.Request(self.endpoint,
                                          data=json.dumps(payload).encode(),
                                          headers={'Content-Type': 'application/json'})
         with self.http.open(request, timeout=90) as response:
@@ -102,7 +108,7 @@ def run_agent(prompt, router, client, trace_path, max_steps=6, max_calls=10, met
             if sum(len(json.dumps(m, ensure_ascii=False)) for m in messages) > 14000:
                 return finish('context_limit', step=step - 1)
             try:
-                if finalizing and hasattr(client, 'finalize'):
+                if (finalizing or not tools) and hasattr(client, 'finalize'):
                     message = client.finalize(messages)
                 else:
                     message = client.chat(messages, [] if finalizing else tools)
@@ -167,12 +173,14 @@ def main():
     questions.add_argument('--question-file', type=Path)
     parser.add_argument('--recherche', default='config/recherche-mohammad.json')
     parser.add_argument('--trace', default='resultats/hassan/trajectoire-ollama.jsonl')
+    parser.add_argument('--model', default='qwen3:1.7b')
+    parser.add_argument('--port', type=int, default=11434)
     parser.add_argument('--max-steps', type=int, default=6)
     args = parser.parse_args()
     check_version()
     backend, config = load_search(args.recherche)
     prompt = args.question_file.read_text() if args.question_file else args.question
-    result = run_agent(prompt, ToolRouter(backend, Sandbox()), Ollama(), args.trace,
+    result = run_agent(prompt, ToolRouter(backend, Sandbox()), Ollama(model=args.model, port=args.port), args.trace,
                        max_steps=args.max_steps,
                        metadata={'search': config, 'config_sha256': hashlib.sha256(Path(args.recherche).read_bytes()).hexdigest()})
     print(json.dumps(result, ensure_ascii=False, indent=2))

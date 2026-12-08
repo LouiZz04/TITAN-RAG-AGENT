@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import secrets
 import selectors
 import shutil
 import signal
@@ -129,3 +130,14 @@ class Sandbox:
                 status = 'unavailable'
         return dict(result, status=status, returncode=process.returncode,
                     duration_s=round(time.monotonic() - started, 4))
+
+
+def check_solution(box, code, tests):
+    """Replay hidden assertions in Bubblewrap, with no host evaluation fallback."""
+    if not code.strip() or not tests.strip():
+        return {'status': 'no_code' if not code.strip() else 'no_tests', 'reussi': False}
+    marker = 'VERIFDOC_TESTS_DONE_' + secrets.token_hex(16)
+    result = box.execute(code + '\n\n' + tests + '\nprint(' + repr(marker) + ')')
+    lines = result.get('stdout', '').splitlines()
+    return {**result, 'stdout': '\n'.join(line for line in lines if line != marker),
+            'reussi': result['status'] == 'ok' and marker in lines}

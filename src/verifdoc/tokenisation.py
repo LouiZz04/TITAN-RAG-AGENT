@@ -28,6 +28,10 @@ TOKENIZERS = [
     ("qwen3-1.7b", "Qwen/Qwen3-1.7B", 4096),
     ("smollm2-360m-instruct", "HuggingFaceTB/SmolLM2-360M-Instruct", 2048),
 ]
+REVISIONS = {
+    "Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "HuggingFaceTB/SmolLM2-360M-Instruct": "a10cc1512eabd3dde888204e902eca88bddb4951",
+}
 
 CORPUS_FILES = [
     "networkx.algorithms.shortest_paths.jsonl",
@@ -153,8 +157,10 @@ def compter_mots(texte: str) -> int:
     return len(re.findall(r"\S+", texte))
 
 
-def charger_tokenizer(repo_id: str) -> Tokenizer:
-    chemin = hf_hub_download(repo_id=repo_id, filename="tokenizer.json")
+def charger_tokenizer(repo_id: str, copie_locale: Path | None) -> Tokenizer:
+    chemin = str(copie_locale) if copie_locale else hf_hub_download(
+        repo_id=repo_id, filename="tokenizer.json", revision=REVISIONS[repo_id]
+    )
     return Tokenizer.from_file(chemin)
 
 
@@ -202,6 +208,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sortie-csv", default="resultats/tokenisation.csv")
     parser.add_argument("--sortie-md", default="resultats/tokenisation.md")
+    parser.add_argument("--tokenizer-qwen", type=Path)
+    parser.add_argument("--tokenizer-smollm", type=Path)
+    parser.add_argument("--sortie-rag", type=Path, default=Path("resultats/tokenisation_rag.json"))
     args = parser.parse_args()
 
     racine = Path(__file__).resolve().parents[2]
@@ -218,7 +227,14 @@ def main() -> None:
         ("code_python", code_py),
     ]
 
-    chargeurs = {nom: (repo, ctx, charger_tokenizer(repo)) for nom, repo, ctx in TOKENIZERS}
+    copies_locales = {
+        "qwen3-1.7b": args.tokenizer_qwen,
+        "smollm2-360m-instruct": args.tokenizer_smollm,
+    }
+    chargeurs = {
+        nom: (repo, ctx, charger_tokenizer(repo, copies_locales[nom]))
+        for nom, repo, ctx in TOKENIZERS
+    }
 
     lignes_csv: list[dict] = []
     for nom, (repo, _ctx, tok) in chargeurs.items():
@@ -244,7 +260,7 @@ def main() -> None:
     chemin_csv.parent.mkdir(parents=True, exist_ok=True)
     colonnes = list(lignes_csv[0].keys())
     with open(chemin_csv, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=colonnes)
+        w = csv.DictWriter(f, fieldnames=colonnes, lineterminator="\n")
         w.writeheader()
         w.writerows(lignes_csv)
 
@@ -258,16 +274,20 @@ def main() -> None:
         tok_total = len(tok.encode(prompt_rag, add_special_tokens=False).ids)
         cout_rag[nom] = {
             "repo": repo,
+            "revision": REVISIONS[repo],
             "vocab": tok.get_vocab_size(),
-            "ctx_prevu": 4096 if nom == "qwen3-1.7b" else 2048,
+            "ctx_prevu": ctx,
             "tok_sys": tok_sys,
             "tok_passages": tok_passages,
             "tok_passages_somme": sum(tok_passages),
             "tok_q": tok_q,
             "tok_total": tok_total,
             "pct_4096": 100.0 * tok_total / 4096.0,
-            "pct_ctx": 100.0 * tok_total / (4096.0 if nom == "qwen3-1.7b" else 2048.0),
+            "pct_ctx": 100.0 * tok_total / ctx,
         }
+    chemin_rag = racine / args.sortie_rag
+    chemin_rag.parent.mkdir(parents=True, exist_ok=True)
+    chemin_rag.write_text(json.dumps(cout_rag, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Génération du rapport Markdown associé
     md: list[str] = [
@@ -323,14 +343,14 @@ def main() -> None:
         "",
         "Prompt mesuré : consigne système VérifDoc + 5 fiches complètes du corpus NetworkX (`maximum_flow`, `maximum_flow_value`, `minimum_cut`, `minimum_cut_value`, `preflow_push`) + question utilisateur française.",
         "",
-        "| Tokenizer | Système | 5 passages (somme) | Question | Total prompt | % de 4 096 tokens | Marge restante sur 4 096 |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Tokenizer | Système | 5 passages (somme) | Question | Total prompt | Fenêtre de travail | % de la fenêtre | Marge restante |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for nom, c in cout_rag.items():
-        marge = 4096 - c["tok_total"]
+        marge = c["ctx_prevu"] - c["tok_total"]
         md.append(
             f"| `{nom}` | {c['tok_sys']} | {c['tok_passages_somme']} | {c['tok_q']} | "
-            f"**{c['tok_total']}** | {c['pct_4096']:.1f} % | {marge} tokens |"
+            f"**{c['tok_total']}** | {c['ctx_prevu']} | {c['pct_ctx']:.1f} % | {marge} tokens |"
         )
 
     md += [
