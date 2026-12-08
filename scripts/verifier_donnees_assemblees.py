@@ -146,6 +146,8 @@ def rejouer_références(tâches):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rejouer-references", action="store_true", dest="rejouer")
+    parser.add_argument("--exiger-validations", action="store_true",
+                        help="Échoue si la provenance ou les validations humaines sont incomplètes.")
     args = parser.parse_args()
     check_version()
 
@@ -165,15 +167,20 @@ def main():
 
     questions_à_relire = [
         q["id"] for q in questions
-        if q.get("origine") not in ORIGINES or q.get("verifie_par") not in (MEMBRES.keys() - {q["auteur"]})
+        if q.get("origine") not in ORIGINES or q.get("auteur") not in MEMBRES
+        or q.get("verifie_par") not in (MEMBRES.keys() - {q["auteur"]})
+        or (q.get("origine") == "humain" and str(q.get("provenance_proposition", "")).startswith("ia"))
     ]
     tâches_à_relire = [
         t["id"] for t in tâches
-        if t.get("verifie_par") not in (MEMBRES.keys() - {t["auteur"]})
-        or t.get("redaction_personnelle_tests") is False
+        if t.get("auteur") not in MEMBRES or t.get("verifie_par") not in (MEMBRES.keys() - {t["auteur"]})
+        or t.get("redaction_personnelle_tests") is not True
     ]
+    questions_ia_relues = sum(q.get("origine") == "ia_relue" for q in questions)
+    plafond_dépassé = 4 * questions_ia_relues > len(questions)
+    validations_manquantes = bool(questions_à_relire or tâches_à_relire or plafond_dépassé)
     rapport = {
-        "statut": "pilote_technique" if questions_à_relire or tâches_à_relire else "relus",
+        "statut": "pilote_technique" if validations_manquantes else "relus",
         "corpus_symboles": len(passages),
         "questions": len(questions),
         "types": types,
@@ -181,6 +188,8 @@ def main():
         "tâches_difficiles": sum(t["difficulte"] == "difficile" for t in tâches),
         "lora": {"train": len(train), "test": len(test), "questions_communes_exactes": commun},
         "questions_provenance_proposition_ia": sum(str(q.get("provenance_proposition", "")).startswith("ia") for q in questions),
+        "questions_ia_relues": questions_ia_relues,
+        "plafond_ia_relue_dépassé": plafond_dépassé,
         "questions_sans_validation_humaine": questions_à_relire,
         "tâches_sans_validation_humaine": tâches_à_relire,
         "erreurs_structurelles": erreurs,
@@ -193,7 +202,7 @@ def main():
             t["statut"] != "ok" for t in références["tâches"]
         )
     print(json.dumps(rapport, ensure_ascii=False, indent=2))
-    return int(bool(erreurs) or échec_rejeu)
+    return int(bool(erreurs) or échec_rejeu or (args.exiger_validations and validations_manquantes))
 
 
 if __name__ == "__main__":

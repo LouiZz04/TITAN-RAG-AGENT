@@ -55,3 +55,7 @@ La reproduction rapide recalcule les métriques à partir des traces persistées
 ## 2026-12-08 · Mesures reprises et comparaison des réponses
 
 Conserver les 300 essais de décodage et les 225 essais agent déjà enregistrés. Le rejeu Bubblewrap retrouve les mêmes verdicts pour les 120 essais qui ont renvoyé du code. Les 105 autres essais sont comptés séparément. La quantification compare 15 tâches par modèle après échauffement, hors campagne d'inférence concurrente. Le premier pilote de génération omettait les citations longues. La campagne de référence technique propose au modèle des étiquettes courtes et enregistre ses choix. Les deux conditions sont rejouées en alternance sur le même serveur.
+
+## 2026-12-08 · Révision du banc de code après le pilote
+
+Conserver la campagne Qwen3 1,7B et ses rejets. Les premières traces de vérification ont montré des réponses RAG sans identifiant de citation et des recherches rejetées lorsque la sortie de l’outil dépassait son budget. Le banc révisé limite les extraits, réserve le dernier tour de l’agent à la réponse et contraint le champ source aux identifiants réellement fournis. Comparer les trois modes avec Qwen3 4B, sur les mêmes énoncés, assertions et graines. Le changement de modèle, de classement et de protocole entre campagnes empêche d’attribuer l’écart à un seul facteur.

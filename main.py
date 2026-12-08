@@ -1,10 +1,12 @@
-#Mohammad SWAYDAN
-#Hassan Hussein Dit Safadi
-#Colin ghanem
+"""Launch the VérifDoc assistant from a checkout or extracted archive."""
 
-def main():
-    print("Hello from titan-rag-agent!")
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from verifdoc.agent import main
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -251,9 +251,15 @@ def build_report(revision, tag):
     quant = rows("resultats/quantification.jsonl")
     task_path = "resultats/taches.jsonl"
     task_results = rows(task_path)
+    agent_path = Path("resultats/evaluation-agent-v5")
+    agent_manifest = document(str(agent_path / "manifest.json"))
+    historical_manifest = document("resultats/evaluation-agent/manifest.json")
+    historical_agent = rows("resultats/evaluation-agent/taches.jsonl")
     if not task_results:
-        task_path = "resultats/evaluation-agent/taches.jsonl"
+        task_path = str(agent_path / "taches.jsonl")
         task_results = rows(task_path)
+    elif task_results[0].get("protocole") != agent_manifest.get("protocole"):
+        agent_manifest = historical_manifest
     replay = document("resultats/rejeu_agent.json")
     formats = rows("resultats/format.jsonl")
     defenses = rows("resultats/attaques.jsonl")
@@ -292,7 +298,8 @@ def build_report(revision, tag):
         best_at5, _, best_conf = max(search_scores)
         summary.append(("Recherche sur le pilote", f"{pct(best_at5)} au rappel@5 avec {best_conf}"))
     if task_results:
-        summary.append(("Banc de tâches", f"{len(task_results)} essais enregistrés, données de test provisoires"))
+        count = sum(r.get("reussi") is True for r in task_results)
+        summary.append(("Banc de tâches", f"{count}/{len(task_results)} essais réussis"))
     p.table(["Repère", "Résultat observé"], summary, [205, 298])
     approvals = sum(bool(q.get("verifie_par")) for q in questions.values())
     needs_review = (
@@ -468,7 +475,11 @@ def build_report(revision, tag):
         p.paragraph("Le fichier initial est resultats/recherche_bm25_pilote.jsonl. "
                     "Le pilote est présenté séparément de la campagne complète.", small=True)
     kb = csv_rows("resultats/recherche_k.csv")
-    if kb:
+    if kb and (ROOT / "resultats/figures/recherche-k.svg").is_file():
+        p.figure("recherche-k.svg", 138)
+        p.paragraph("Augmenter k élargit la recherche et augmente la quantité de texte à fournir "
+                    "au modèle. La longueur de contexte enregistrée permet de juger ce coût.", small=True)
+    elif kb:
         rankings = group(kb, "config")
         selected = document("resultats/recherche_provenance.json").get("config_generation")
         if selected not in rankings:
@@ -566,7 +577,9 @@ def build_report(revision, tag):
                     f"ont réussi, en {nfmt(local_final['latence_s'])} s. La trace conserve le refus de l’appel supplémentaire.",
                     small=True)
     p.title("Comparaison des modes")
-    p.paragraph("Recherche du banc agent : BM25 à fenêtres, trois passages selon le manifeste.",
+    search_method = agent_manifest.get("search", {}).get("options", {}).get("config", "bm25_fenetre")
+    model_name = agent_manifest.get("model", "qwen3:1.7b-q4_K_M")
+    p.paragraph(f"Modèle {model_name}, recherche {search_method}, trois passages en mode RAG.",
                 small=True)
     agent_table = []
     for config, sample in group(task_results, "config").items():
@@ -609,10 +622,16 @@ def build_report(revision, tag):
     p.paragraph("Cette liste sert de point de départ à l’analyse personnelle. Les observations proviennent "
                 "des sorties enregistrées. Les auteurs doivent examiner chaque cas, établir sa cause et "
                 "vérifier ou argumenter une correction avant de signer l’analyse.")
-    one_shot_rag = [r for r in task_results if r["config"] == "rag_un_coup"]
+    if historical_agent and agent_manifest.get("protocole") != historical_manifest.get("protocole"):
+        before = sum(r.get("reussi") is True for r in historical_agent)
+        after = sum(r.get("reussi") is True for r in task_results)
+        p.paragraph(f"Campagne initiale Qwen3 1,7B : {before}/{len(historical_agent)} réussites. "
+                    f"Campagne révisée : {after}/{len(task_results)}. Le modèle, la recherche et le "
+                    "protocole de réponse ont changé ensemble. Les deux campagnes sont conservées.", small=True)
+    one_shot_rag = [r for r in historical_agent if r["config"] == "rag_un_coup"]
     if one_shot_rag:
         rejected = sum(r.get("agent_status") == "invalid_final" for r in one_shot_rag)
-        p.paragraph(f"Dans le banc de code, {rejected}/{len(one_shot_rag)} sorties du RAG en un coup sont "
+        p.paragraph(f"Dans le banc initial, {rejected}/{len(one_shot_rag)} sorties du RAG en un coup sont "
                     "marquées invalides par le contrôle final. Le diagnostic isolé des rejets figure dans "
                     "resultats/evaluation-agent/diagnostic-rejets.jsonl.", small=True)
     errors = [(qid, conf, f"API introuvable · {symbol}") for qid, conf, symbol in invented_cases[:2]]
@@ -678,7 +697,9 @@ def build_report(revision, tag):
         "python verifier_depot.py .",
     ):
         p.paragraph(cmd, small=True)
-    if replay.get("total") == len(task_results) and task_results:
+    same_replay = (agent_manifest.get("protocole") == replay.get("protocole")
+                   and agent_manifest.get("tasks_sha256") == replay.get("empreinte_taches"))
+    if same_replay and replay.get("total") == len(task_results) and task_results:
         p.paragraph(f"Le rejeu local a comparé les verdicts de {replay['rejoues']} sorties avec code. "
                     f"{replay['sans_code']} essais n’avaient pas de code et "
                     f"{len(replay['desaccords'])} verdicts divergent. Voir resultats/rejeu_agent.json.", small=True)

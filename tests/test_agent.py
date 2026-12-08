@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from verifdoc.agent import run_agent
+from verifdoc.agent import ajouter_citation_structuree, run_agent
 from verifdoc.search import load_search
 from verifdoc.tools import ToolRouter
 
@@ -93,3 +93,27 @@ class AgentTest(unittest.TestCase):
         self.assertIn('citation exacte', feedback)
         self.assertIn('[known#0]', feedback)
         self.assertIn('DOIT', feedback)
+
+    def test_last_turn_returns_structured_citation_from_real_search(self):
+        class FinalizingClient(ScriptedClient):
+            def finalize(self, messages, citation_labels=()):
+                tool_result = json.loads(messages[-2]['content'])
+                first = tool_result['result']['passages'][0]
+                if first['id'] not in citation_labels or len(first['texte']) > 650:
+                    raise ValueError('Passage absent du schéma ou trop long')
+                return {'role': 'assistant', 'content': json.dumps({
+                    'reponse': 'Texte vérifié', 'symboles': [], 'code': '', 'source': first['id'],
+                })}
+
+        client = FinalizingClient([call('recherche_documentaire', {'query': 'maximum_flow', 'k': 2})])
+        result = run_agent('test', self.router, client, self.path, max_steps=2, structured_citations=True)
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(result['appels'], 1)
+        self.assertEqual(result['etapes'], 2)
+        self.assertIn(' [networkx.', json.loads(result['final'])['reponse'])
+        self.assertNotIn('source', json.loads(result['final']))
+
+    def test_unknown_structured_source_is_rejected(self):
+        content = json.dumps({'reponse': 'Texte', 'symboles': [], 'code': '', 'source': 'S2'})
+        with self.assertRaisesRegex(ValueError, 'Étiquette de source inconnue'):
+            ajouter_citation_structuree(content, {'S1'})

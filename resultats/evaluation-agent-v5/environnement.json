@@ -1,0 +1,10 @@
+{
+  "modele": "qwen3:4b-q4_K_M",
+  "sha256_manifeste_ollama": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+  "version_ollama": "0.15.2",
+  "python": "3.14.10",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "vram": "8.0 GiB",
+  "moteur": "CUDA",
+  "requêtes_parallèles": 1
+}

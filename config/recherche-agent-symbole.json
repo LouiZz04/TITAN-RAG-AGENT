@@ -1,0 +1,6 @@
+{
+  "backend": "plugin",
+  "factory": "verifdoc.search_mohammad:create",
+  "options": {"config": "bm25_symbole"},
+  "statut": "BM25 par symbole, retenu pour le banc de code après la comparaison des recherches du pilote"
+}

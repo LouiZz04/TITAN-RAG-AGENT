@@ -6,7 +6,7 @@ Colin GHANEM · Mohammad SWAYDAN · Hassan HUSSEIN DIT SAFADI
 
 Dépôt public  https://github.com/LouiZz04/TITAN-RAG-AGENT
 
-Révision de départ  39cb847296828e22078583033d2803ada3f68c9a
+Révision de départ  86b8903338094cc31e1f8b712fba829576bc2ae7
 
 Commit du tag v1.0  aucun tag v1.0 dans la copie au moment de la génération
 
@@ -20,7 +20,7 @@ VérifDoc associe une recherche documentaire, un modèle local et une exécution
 | Tokenisation Qwen3 | 1,73 tokens/mot sur les docstrings enregistrées |
 | Démonstration guidée | 4 appels réels, rejeu donnant 3 |
 | Recherche sur le pilote | 84,8 % au rappel@5 avec rrf_symbole |
-| Banc de tâches | 225 essais enregistrés, données de test provisoires |
+| Banc de tâches | 23/225 essais réussis |
 
 ## Statut de la version
 
@@ -152,12 +152,7 @@ Le moteur compare les passages par symbole et les fenêtres de texte. Il peut ut
 | rrf_fenetre | 33 | 33,3 % | 72,7 % | 0,483 |
 | rrf_symbole | 33 | 54,5 % | 84,8 % | 0,696 |
 
-**Figure 3 · Rappel selon k avec rrf_symbole**
-
-- k = 1 · 54,55 %
-- k = 3 · 84,85 %
-- k = 5 · 84,85 %
-- k = 10 · 90,91 %
+![recherche-k](../resultats/figures/recherche-k.svg)
 
 Augmenter k élargit la recherche et augmente la quantité de texte à fournir au modèle. La longueur de contexte enregistrée permet de juger ce coût.
 
@@ -210,13 +205,13 @@ Sur la machine de Colin, la démonstration a produit 3 via Python isolé. En 3 �
 
 ## Comparaison des modes
 
-Recherche du banc agent : BM25 à fenêtres, trois passages selon le manifeste.
+Modèle qwen3:4b-q4_K_M, recherche bm25_symbole, trois passages en mode RAG.
 
 | Mode | Tâches | Essais | Pass@1 | Pass@5 | Pass⁵ | Étapes | Lat. s |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| agent | 15 | 75 | 0,0 % | 0,0 % | 0,0 % | 1,56 | 3,42 |
-| llm_seul | 15 | 75 | 0,0 % | 0,0 % | 0,0 % | 1,00 | 3,47 |
-| rag_un_coup | 15 | 75 | 0,0 % | 0,0 % | 0,0 % | 1,00 | 3,58 |
+| agent | 15 | 75 | 10,7 % | 20,0 % | 6,7 % | 3,84 | 7,21 |
+| llm_seul | 15 | 75 | 13,3 % | 26,7 % | 6,7 % | 1,00 | 3,78 |
+| rag_un_coup | 15 | 75 | 6,7 % | 20,0 % | 0,0 % | 1,00 | 3,99 |
 
 Les jeux et tests du banc sont provisoires. Pass⁵ exige cinq réussites sur cinq et n’est affiché que pour une configuration ayant terminé les quinze tâches. Le pass@5 prend en compte les tâches pour lesquelles cinq essais ont été enregistrés.
 
@@ -242,19 +237,21 @@ Sources dans rapport/menaces.md, resultats/taches.jsonl, resultats/attaques.json
 
 Cette liste sert de point de départ à l’analyse personnelle. Les observations proviennent des sorties enregistrées. Les auteurs doivent examiner chaque cas, établir sa cause et vérifier ou argumenter une correction avant de signer l’analyse.
 
-Dans le banc de code, 75/75 sorties du RAG en un coup sont marquées invalides par le contrôle final. Le diagnostic isolé des rejets figure dans resultats/evaluation-agent/diagnostic-rejets.jsonl.
+Campagne initiale Qwen3 1,7B : 0/225 réussites. Campagne révisée : 23/225. Le modèle, la recherche et le protocole de réponse ont changé ensemble. Les deux campagnes sont conservées.
+
+Dans le banc initial, 75/75 sorties du RAG en un coup sont marquées invalides par le contrôle final. Le diagnostic isolé des rejets figure dans resultats/evaluation-agent/diagnostic-rejets.jsonl.
 
 | Cas | Configuration | Observation à examiner |
 | --- | --- | --- |
 | Q11 | sans_rag | API introuvable · networkx.algorithms.flow.max_flow |
 | Q36 | sans_rag | API introuvable · networkx.algorithms.shortest_paths.dijkstra |
-| T01 | agent · essai 1 | Échec au rejeu · AssertionError |
-| T02 | agent · essai 1 | Code final absent ou sortie invalide |
-| T03 | agent · essai 1 | Échec au rejeu · AssertionError |
-| T04 | agent · essai 1 | Échec au rejeu · NameError |
-| T05 | agent · essai 1 | Échec au rejeu · NameError |
-| T06 | agent · essai 1 | Code final absent ou sortie invalide |
-| T07 | agent · essai 1 | Échec au rejeu · AssertionError |
+| T01 | agent · essai 1 | Échec au rejeu · NetworkXError |
+| T02 | agent · essai 1 | Échec au rejeu · TypeError |
+| T03 | agent · essai 1 | Code refusé par la politique |
+| T04 | agent · essai 1 | Échec au rejeu · AttributeError |
+| T05 | agent · essai 1 | Échec au rejeu · AttributeError |
+| T06 | agent · essai 1 | Échec au rejeu · NameError |
+| T07 | agent · essai 1 | Code final absent ou sortie invalide |
 | Q10 | bm25_symbole | Preuve hors top 5 |
 | Q11 | bm25_symbole | Preuve hors top 5 |
 | Q12 | bm25_symbole | Preuve hors top 5 |
@@ -287,7 +284,7 @@ python rapport/generer.py
 
 python verifier_depot.py .
 
-Le rejeu local a comparé les verdicts de 120 sorties avec code. 105 essais n’avaient pas de code et 0 verdicts divergent. Voir resultats/rejeu_agent.json.
+Le rejeu local a comparé les verdicts de 200 sorties avec code. 25 essais n’avaient pas de code et 0 verdicts divergent. Voir resultats/rejeu_agent.json.
 
 Les entrées de mesure sont dans resultats/. Les commandes de campagne et paramètres figurent dans le README et les manifestes des bancs. La version de documentation reste NetworkX 3.7. Les profils de latence et mémoire s’interprètent avec le matériel et le moteur notés dans le manifeste et les traces.
 

@@ -203,13 +203,9 @@ def main():
 
 def full(port, provisional, model_cache):
     if not provisional:
-        tasks = evaluer.lire_jsonl(DATA / "taches.jsonl")
-        questions = evaluer.lire_jsonl(DATA / "questions.jsonl")
-        invalid_task = any(not t.get("verifie_par") or t.get("redaction_personnelle_tests") is not True
-                           for t in tasks)
-        invalid_question = any(not q.get("verifie_par") or q.get("origine") not in {"humain", "ia_relue"}
-                               for q in questions)
-        if invalid_task or invalid_question or sum(q["origine"] == "ia_relue" for q in questions) > len(questions) / 4:
+        check = subprocess.run([sys.executable, "scripts/verifier_donnees_assemblees.py", "--exiger-validations"],
+                               cwd=ROOT, check=False)
+        if check.returncode:
             raise SystemExit("Validation humaine manquante. Pour les données pilote, ajouter --autoriser-provisoire.")
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(
         [str(ROOT / "src"), os.environ.get("PYTHONPATH", "")]
@@ -243,6 +239,12 @@ def full(port, provisional, model_cache):
     ]
     for command in commands:
         subprocess.run([sys.executable, *command], cwd=ROOT, env=env, check=True)
+    replay = subprocess.run([sys.executable, "scripts/evaluer_agent.py", "--rejouer", *flag],
+                            cwd=ROOT, env=env, check=True, stdout=subprocess.PIPE)
+    destination = RESULTS / "rejeu_agent.json"
+    temporary = destination.with_suffix(".tmp")
+    temporary.write_bytes(replay.stdout)
+    temporary.replace(destination)
 
 
 if __name__ == "__main__":

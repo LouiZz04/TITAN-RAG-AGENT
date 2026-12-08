@@ -40,6 +40,19 @@ def validate_final(content, passage_ids):
     return value
 
 
+def ajouter_citation_structuree(content, passage_ids):
+    value = json.loads(content)
+    if not isinstance(value, dict):
+        raise ValueError('Objet JSON final requis')
+    source = value.pop('source', None)
+    if not isinstance(source, str) or source not in passage_ids:
+        raise ValueError('Étiquette de source inconnue')
+    if not isinstance(value.get('reponse'), str):
+        raise ValueError('Texte de réponse invalide')
+    value['reponse'] = f"{value['reponse'].rstrip()} [{source}]".lstrip()
+    return json.dumps(value, ensure_ascii=False)
+
+
 class Ollama:
     def __init__(self, model='qwen3:1.7b', port=11434, num_predict=1024, num_ctx=4096):
         if type(port) is not int or not 1 <= port <= 65535:
@@ -60,15 +73,21 @@ class Ollama:
     def chat(self, messages, tools):
         return self._request(messages, tools)
 
-    def finalize(self, messages):
-        return self._request(messages, [], final_format=True)
+    def finalize(self, messages, citation_labels=()):
+        schema = FINAL_SCHEMA
+        if citation_labels:
+            schema = {**FINAL_SCHEMA,
+                      'properties': {**FINAL_SCHEMA['properties'],
+                                     'source': {'type': 'string', 'enum': sorted(citation_labels)}},
+                      'required': [*FINAL_SCHEMA['required'], 'source']}
+        return self._request(messages, [], schema)
 
-    def _request(self, messages, tools, final_format=False):
+    def _request(self, messages, tools, final_schema=None):
         payload = {'model': self.model, 'messages': messages, 'stream': False, 'think': False,
                    'tools': tools, 'options': {'temperature': self.temperature, 'seed': self.seed,
                                                'num_ctx': self.num_ctx, 'num_predict': self.num_predict}}
-        if final_format:
-            payload['format'] = FINAL_SCHEMA
+        if final_schema is not None:
+            payload['format'] = final_schema
         request = urllib.request.Request(self.endpoint,
                                          data=json.dumps(payload).encode(),
                                          headers={'Content-Type': 'application/json'})
@@ -81,7 +100,8 @@ class Ollama:
         return response['message']
 
 
-def run_agent(prompt, router, client, trace_path, max_steps=6, max_calls=10, metadata=None, tools=None, system_prompt=None, allowed_citations=()):
+def run_agent(prompt, router, client, trace_path, max_steps=6, max_calls=10, metadata=None, tools=None,
+              system_prompt=None, allowed_citations=(), structured_citations=False):
     if not 1 <= max_steps <= 12 or not 1 <= max_calls <= 20 or not isinstance(prompt, str) or len(prompt) > 6000:
         raise ValueError('Bornes invalides')
     tools = TOOLS if tools is None else tools
@@ -108,8 +128,16 @@ def run_agent(prompt, router, client, trace_path, max_steps=6, max_calls=10, met
             if sum(len(json.dumps(m, ensure_ascii=False)) for m in messages) > 14000:
                 return finish('context_limit', step=step - 1)
             try:
+                use_source_field = False
+                if tools and step == max_steps and hasattr(client, 'finalize'):
+                    finalizing = True
+                    messages.append({'role': 'user', 'content':
+                        'Dernière étape. Rends la réponse finale en JSON avec la fonction complète. '
+                        'Respecte les citations des passages effectivement fournis.'})
                 if (finalizing or not tools) and hasattr(client, 'finalize'):
-                    message = client.finalize(messages)
+                    use_source_field = structured_citations and bool(passage_ids)
+                    message = (client.finalize(messages, citation_labels=passage_ids)
+                               if use_source_field else client.finalize(messages))
                 else:
                     message = client.chat(messages, [] if finalizing else tools)
                 if not isinstance(message, dict) or message.get('role') != 'assistant':
@@ -126,6 +154,8 @@ def run_agent(prompt, router, client, trace_path, max_steps=6, max_calls=10, met
                     if not content.strip():
                         return finish('empty_response', step=step)
                     try:
+                        if use_source_field:
+                            content = ajouter_citation_structuree(content, passage_ids)
                         validate_final(content, passage_ids)
                     except (ValueError, TypeError) as exc:
                         log('invalid_final', step=step, reason=str(exc))
@@ -152,6 +182,11 @@ def run_agent(prompt, router, client, trace_path, max_steps=6, max_calls=10, met
                     if not isinstance(name, str):
                         raise ValueError('Nom d’outil invalide')
                     result = router.call(name, args)
+                    if name == 'recherche_documentaire' and result.get('ok'):
+                        result = {'ok': True, 'result': {'passages': [
+                            {'id': p['id'], 'symbole': p['symbole'], 'texte': p['texte'][:650]}
+                            for p in result['result']['passages']
+                        ]}}
                     encoded = json.dumps(result, ensure_ascii=False)
                     if len(encoded) > 10000:
                         result = {'ok': False, 'error': {'type': 'output_limit', 'message': 'Réduire k ou la taille des passages'}}
@@ -171,19 +206,21 @@ def main():
     questions = parser.add_mutually_exclusive_group()
     questions.add_argument('--question', default='Vérifie la signature de maximum_flow, puis calcule le flot maximal du graphe s→t de capacité 3 avec executer_python. Cite la documentation.')
     questions.add_argument('--question-file', type=Path)
-    parser.add_argument('--recherche', default='config/recherche-mohammad.json')
-    parser.add_argument('--trace', default='resultats/hassan/trajectoire-ollama.jsonl')
-    parser.add_argument('--model', default='qwen3:1.7b')
+    parser.add_argument('--recherche', default='config/recherche-agent-symbole.json')
+    parser.add_argument('--trace', type=Path, help='Fichier JSONL à créer (défaut : trace horodatée dans .cache)')
+    parser.add_argument('--model', default='qwen3:4b-q4_K_M')
     parser.add_argument('--port', type=int, default=11434)
     parser.add_argument('--max-steps', type=int, default=6)
     args = parser.parse_args()
     check_version()
     backend, config = load_search(args.recherche)
     prompt = args.question_file.read_text() if args.question_file else args.question
-    result = run_agent(prompt, ToolRouter(backend, Sandbox()), Ollama(model=args.model, port=args.port), args.trace,
-                       max_steps=args.max_steps,
+    timestamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+    trace = args.trace if args.trace is not None else Path('.cache/trajectoires') / f'agent-{timestamp}.jsonl'
+    result = run_agent(prompt, ToolRouter(backend, Sandbox()), Ollama(model=args.model, port=args.port), trace,
+                       max_steps=args.max_steps, structured_citations=True,
                        metadata={'search': config, 'config_sha256': hashlib.sha256(Path(args.recherche).read_bytes()).hexdigest()})
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(json.dumps({**result, 'trace': str(trace)}, ensure_ascii=False, indent=2))
     return 0 if result['status'] == 'completed' else 1
 
 

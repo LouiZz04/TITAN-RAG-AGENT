@@ -29,6 +29,14 @@
       "quantification": "Q4_K_M (principale), Q8_0 (comparaison)"
     },
     {
+      "role": "agent",
+      "nom": "qwen3:4b-q4_K_M",
+      "source": "https://ollama.com/library/qwen3:4b-q4_K_M",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts",
+      "quantification": "Q4_K_M"
+    },
+    {
       "role": "encodeur",
       "nom": "intfloat/multilingual-e5-small",
       "source": "https://huggingface.co/intfloat/multilingual-e5-small",

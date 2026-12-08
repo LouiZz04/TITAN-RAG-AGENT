@@ -1,0 +1,40 @@
+{
+  "protocole": 5,
+  "search": {
+    "backend": "plugin",
+    "factory": "verifdoc.search_mohammad:create",
+    "options": {
+      "config": "bm25_symbole"
+    },
+    "statut": "BM25 par symbole, retenu pour le banc de code après la comparaison des recherches du pilote"
+  },
+  "model": "qwen3:4b-q4_K_M",
+  "model_ollama": "qwen3:4b-q4_K_M",
+  "tasks_sha256": "fc2d78a6547d73a24847b1c0a5311f088d6754db4e8b2949e446770390a23b8e",
+  "taches": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15"
+  ],
+  "essais_par_tache": 5,
+  "temperature": 0.2,
+  "k_rag": 3,
+  "passage_max_caracteres": 1300,
+  "max_steps": 4,
+  "max_calls": 10,
+  "max_tokens": 640,
+  "jeu_provisoire": true,
+  "réserves": "Les assertions disponibles ne garantissent pas la rédaction personnelle et la relecture humaine pour chaque tâche."
+}

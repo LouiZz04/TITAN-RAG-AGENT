@@ -22,16 +22,17 @@ python verifier_depot.py .
 python scripts/reproduire.py --rapide
 ```
 
-Pour exécuter la démonstration de l'agent, démarrer Ollama et télécharger Qwen3
-1.7B. Le fichier de trace doit être nouveau à chaque exécution.
+Pour ouvrir l'assistant, démarrer Ollama, télécharger Qwen3 4B et poser une
+question depuis la racine du projet. Sans `--trace`, la commande crée une trace
+horodatée dans `.cache/trajectoires/`.
 
 ```bash
-ollama pull qwen3:1.7b-q4_K_M
-PYTHONPATH=src python -m verifdoc.agent --model qwen3:1.7b-q4_K_M --trace .cache/demo-agent.jsonl
+ollama pull qwen3:4b-q4_K_M
+python main.py --question "Quelle est la signature de maximum_flow ?"
 ```
 
 La reproduction complète relance les expériences, sous réserve de disposer des
-modèles Ollama Q4 et Q8, des dépendances figées dans `requirements-experiences.txt`
+modèles Ollama ci-dessous, des dépendances figées dans `requirements-experiences.txt`
 et d'un environnement Linux compatible avec Bubblewrap. Un build PyTorch compatible
 CUDA est requis pour reproduire l'entraînement sur GPU. Les mesures de la RTX 3070 Laptop de Colin sont
 décrites dans le rapport. La reproduction rapide utilise les mesures enregistrées
@@ -42,6 +43,7 @@ et les polices Noto Sans et Noto Serif.
 python -m pip install -r requirements-experiences.txt
 ollama pull qwen3:1.7b-q4_K_M
 ollama pull qwen3:1.7b-q8_0
+ollama pull qwen3:4b-q4_K_M
 python scripts/reproduire.py --complet
 python rapport/generer.py
 ```
@@ -64,10 +66,76 @@ avant de reprendre les essais. L'import des jugements est décrit dans le
 
 ### Rendu du cours
 
-Le sujet demande le rapport PDF sur la plateforme et dans le dépôt public au tag
-`v1.0`, avec le code, les données, les résultats bruts, la reproduction, le journal,
-la déclaration IA et la fiche de contribution signée. Le PDF courant décrit l'état
-mesuré et les validations encore requises.
+Le [sujet du cours](sujet-projet-verifdoc.pdf) demande deux dépôts le **14 décembre
+2026 à 23 h 59**. Le tag public `v1.0` doit contenir le code, les données, les
+résultats bruts, les figures, `rapport/rapport.pdf`, le journal (au moins 12
+entrées datées), la déclaration IA et la fiche de contribution signée. Le
+rapport PDF, limité à 12 pages hors annexes, est aussi à déposer sur la plateforme
+du cours. Vérifier la référence du dépôt et du commit sur la couverture, puis
+ouvrir le rapport depuis la page publique du tag.
+
+#### Dernières validations du trinôme
+
+Le jeu actuel contient 40 propositions d'IA et 15 tâches de pilotage. La
+[répartition convenue](plan/contributions-v0.1.md) donne les lots et les
+relecteurs. L'objectif proposé est de finir la rédaction et la relecture des
+données les **9 et 10 décembre**, puis les jugements et l'analyse les **11 au 13
+décembre**.
+
+| Auteur | Questions à reprendre | Tests à écrire | Relecteur |
+|---|---|---|---|
+| A · Colin | Q01–Q14 | T01–T05 | B · Mohammad |
+| B · Mohammad | Q15–Q27 | T06–T10 | C · Hassan |
+| C · Hassan | Q28–Q40 | T11–T15 | A · Colin |
+
+1. **Rédiger et relire.** Pour un jeu de 40 questions, chacun rédige au moins
+   dix questions à partir de la documentation et respecte les quotas par type
+   du lot. Renseigner `origine: humain` pour une rédaction personnelle et
+   `origine: ia_relue` pour une proposition IA effectivement relue, dans la
+   limite de 25 %. Conserver la provenance des propositions retenues. Chaque
+   auteur écrit les assertions pour ses cinq tâches. Le relecteur vérifie
+   réellement les preuves et les assertions, renseigne `verifie_par` et consigne
+   les corrections. Renseigner `redaction_personnelle_tests: true` seulement
+   après rédaction personnelle. Chacun relit et consigne dix exemples LoRA.
+2. **Assembler et remesurer.** Colin intègre les contributions dans `data/`.
+   Vérifier les erreurs structurelles, les listes de lignes sans validation
+   et le rejeu des références. Pour lancer la campagne officielle, conserver
+   la campagne pilote dans une autre copie et démarrer avec des sorties neuves.
+
+   ```bash
+   python scripts/verifier_donnees_assemblees.py --rejouer-references --exiger-validations
+   python scripts/reproduire.py --complet
+   python scripts/evaluer_agent.py --rejouer
+   ```
+
+3. **Juger et finaliser.** Sur les nouvelles réponses, répartir entre les trois
+   membres au moins 20 jugements d'exactitude par configuration. Dans
+   [`resultats/revue_generation.jsonl`](resultats/revue_generation.jsonl),
+   renseigner `exacte` et expliquer les erreurs observées. Les membres rédigent
+   leurs hypothèses, documentent au moins 15 vrais échecs avec leurs causes et
+   corrections, formulent la recommandation chiffrée et signent
+   [`contribution.md`](contribution.md). Chaque membre commite ses propres
+   contributions sous l'identité déclarée dans `verifdoc.json`.
+
+   ```bash
+   python -m scripts.banc_generation --importer-revue
+   python scripts/reproduire.py --rapide
+   python rapport/generer.py
+   python verifier_depot.py .
+   ```
+
+Les mesures de sécurité actuelles portent sur des contrôles synthétiques des
+défenses. Le taux de succès avant/après contre le modèle reste à mesurer pour
+le lot 6. Conserver cette limite explicite dans le rapport.
+
+La première campagne de code (Qwen3 1,7B) reste dans
+[`resultats/evaluation-agent/`](resultats/evaluation-agent/). La comparaison
+révisée utilise le même modèle Qwen3 4B dans ses trois modes, avec une sélection
+structurée des citations, des passages plus courts en sortie d'outil et la
+dernière étape réservée à la réponse. Son manifeste et ses traces se trouvent
+dans [`resultats/evaluation-agent-v5/`](resultats/evaluation-agent-v5/).
+Le changement de plusieurs paramètres entre ces deux campagnes empêche
+d'attribuer l'écart de résultat à la taille du modèle seule.
 
 ## Documentation du kit VérifDoc
 
