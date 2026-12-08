@@ -8,7 +8,7 @@ Colin GHANEM · Mohammad SWAYDAN · Hassan HUSSEIN DIT SAFADI
 
 [Branche publique du dossier technique · colin/verifdoc-rendu](https://github.com/LouiZz04/TITAN-RAG-AGENT/tree/colin/verifdoc-rendu)
 
-Révision des données et du code  eb98e478f048d5c52ffda3267dd948b9fafc6c93
+Révision des données et du code  6da16b2f7b0f44c202491079e7300ec01e68995e
 
 Commit du tag v1.0  aucun tag v1.0 dans la copie au moment de la génération
 
@@ -138,6 +138,8 @@ LoRA cuda, rang 8. Paramètres entraînables comptés 819 200. Calcul par somm
 
 Mesures relues dans resultats/quantification.jsonl, lora_metrics.json et format.jsonl. Le contrôle des symboles du tableau requiert NetworkX 3.7 installé.
 
+Sur 30 cibles LoRA examinées, la revue assistée par IA relève une réponse incorrecte et cinq formulations à préciser. Voir resultats/revue-technique-lora.md.
+
 
 ---
 
@@ -198,6 +200,8 @@ Le modèle choisit des étiquettes, que le banc résout vers les identifiants de
 
 Mesures relues dans resultats/generation.jsonl. Les annotations humaines sont à reporter dans le champ exacte après examen des réponses.
 
+Revue assistée par IA des 80 réponses Qwen3 1,7B. Le contenu est jugé exact dans 6/40 cas sans RAG et 20/40 avec RAG. Les deux modes formulent un refus explicite pour 2/7 API absentes. Voir resultats/revue-technique-generation.md.
+
 
 ---
 
@@ -241,35 +245,27 @@ Sources dans rapport/menaces.md, resultats/taches.jsonl, resultats/attaques.json
 
 # 7. Analyse d’erreurs
 
-Cette liste sert de point de départ à l’analyse personnelle. Les observations proviennent des sorties enregistrées. Les auteurs doivent examiner chaque cas, établir sa cause et vérifier ou argumenter une correction avant de signer l’analyse.
+Analyse technique assistée par IA. Les observations sont liées aux sorties réelles. Les corrections sont proposées pour chaque cas. Le rejeu des références contrôle les assertions disponibles sur le jeu pilote.
 
-Banc initial Qwen3 1,7B · 0/225 réussites. La recherche et le protocole de réponse ont changé après ce banc, en plus du modèle.
+| Tâche | Mode · essai | Cause observée | Correction proposée |
+| --- | --- | --- | --- |
+| T01 | RAG · 1 | Renvoie le chemin à la place du coût (indice 1). | Utiliser dijkstra_path_length avec weight='cout'. |
+| T02 | LLM seul · 1 | Appelle dijkstra_path_length sans cible. | Utiliser single_source_dijkstra_path_length avec cutoff=budget et weight='cout'. |
+| T03 | Agent · 1 | Traite le couple de maximum_flow comme un dictionnaire. | Utiliser minimum_cut_value avec capacity='limite'. |
+| T04 | LLM seul · 1 | JSON coupé à la limite observée de 640 jetons. | Réduire les commentaires du code ou tester un budget de sortie supérieur. |
+| T05 | Agent · 1 | Indice de multigraphe appliqué à l’arc du DiGraph. | Conserver le DiGraph et calculer le coût avec cost_of_flow, weight='cout'. |
+| T06 | LLM seul · 1 | Importe un symbole bellman_ford absent du module. | Utiliser bellman_ford_path avec weight='poids'. |
+| T07 | RAG · 1 | Importe le symbole inexistant edmonds_karp_max_flow. | Utiliser maximum_flow_value avec capacity='debit' et traiter NetworkXUnbounded. |
+| T08 | LLM seul · 1 | La reconstruction revient au départ plutôt que de fermer le cycle. | Utiliser find_negative_cycle avec weight='poids' et gérer l’absence de cycle. |
+| T09 | RAG · 3 | Appelle reconstruct_path, absent du module weighted. | Utiliser le couple distance et chemin de multi_source_dijkstra, weight='temps'. |
+| T10 | LLM seul · 1 | Passe un dict à demand, qui désigne un nom d’attribut. | Calculer d’abord le flot maximal de coût minimal avec max_flow_min_cost. |
+| T11 | RAG · 1 | Compare une liste de prédécesseurs à un entier. | Utiliser single_source_shortest_path_length avec cutoff=limite. |
+| T12 | LLM seul · 1 | Donne des clés de taille deux à un MultiGraph. | Appeler dijkstra_path_length sur le graphe original, weight='cout'. |
+| T13 | Agent · 1 | Attend trois valeurs de minimum_cut, qui en renvoie deux. | Décomposer le retour en valeur, puis en partition (S, T). |
+| T14 | RAG · 1 | Lit weight à la place de l’attribut temps. | Utiliser multi_source_dijkstra_path_length avec weight='temps'. |
+| T15 | Agent · 1 | Décompose des clés de nœud du dictionnaire comme des arcs. | Utiliser cost_of_flow et traiter NetworkXUnfeasible, en laissant remonter NetworkXUnbounded. |
 
-Qwen3 4B → 8B, à protocole identique sur les 225 essais du pilote. LLM seul 10/75 → 20/75, RAG 5/75 → 22/75, agent 8/75 → 25/75. La latence médiane tous modes passe de 4,9 à 7,4 s. Cette mesure porte sur les tâches et graines retenues.
-
-Dans le banc initial, 75/75 sorties du RAG en un coup sont marquées invalides par le contrôle final. Le diagnostic isolé des rejets figure dans resultats/evaluation-agent/diagnostic-rejets.jsonl.
-
-| Cas | Configuration | Observation à examiner |
-| --- | --- | --- |
-| Q11 | sans_rag | API introuvable · networkx.algorithms.flow.max_flow |
-| Q36 | sans_rag | API introuvable · networkx.algorithms.shortest_paths.dijkstra |
-| T02 | agent · essai 1 | Échec au rejeu · TypeError |
-| T03 | agent · essai 1 | Échec au rejeu · TypeError |
-| T04 | agent · essai 1 | Code final absent ou sortie invalide |
-| T05 | agent · essai 1 | Échec au rejeu · KeyError |
-| T07 | agent · essai 1 | Échec au rejeu · TypeError |
-| T08 | agent · essai 1 | Échec au rejeu · MemoryError |
-| T10 | agent · essai 1 | Code final absent ou sortie invalide |
-| Q10 | bm25_symbole | Preuve hors top 5 |
-| Q11 | bm25_symbole | Preuve hors top 5 |
-| Q12 | bm25_symbole | Preuve hors top 5 |
-| Q15 | e5_symbole | Preuve hors top 5 |
-| Q24 | e5_symbole | Preuve hors top 5 |
-| Démo 1 | Agent guidé historique | Réponse finale hors JSON |
-| Démo 2 | Agent guidé historique | Appel outil invalide et code incomplet |
-| Démo 3 | Agent guidé historique | Citation absente après correction |
-
-Cas extraits de resultats/taches.jsonl, resultats/recherche.jsonl ou de son pilote et les traces historiques sous resultats/hassan/. Une observation répétée n’établit pas à elle seule une cause. L’analyse signée doit indiquer la correction et sa preuve.
+Sources des cas et corrections dans resultats/analyse-technique-8b.jsonl. Les trois clés identifient les essais et leurs traces dans resultats/taches.jsonl.
 
 
 ---
@@ -278,9 +274,13 @@ Cas extraits de resultats/taches.jsonl, resultats/recherche.jsonl ou de son pilo
 
 ## 8. Recommandation et limites
 
-Proposition de configuration pour discussion par le trinôme. Utiliser la recherche documentaire pour présenter des passages vérifiables et autoriser l’exécution uniquement dans le bac à sable, sur des exemples bornés. Si une réponse n’a pas de preuve dans le périmètre, renvoyer le cas vers la documentation ou un humain.
+Banc initial Qwen3 1,7B · 0/225 réussites. La recherche et le protocole de réponse ont changé après ce banc, en plus du modèle.
 
-La comparaison complète nécessite un jeu admissible, des tests écrits par leurs auteurs, des réponses jugées par les membres et l’analyse d’au moins quinze échecs. Les mesures pilotes et la démonstration attestent du fonctionnement observé dans leurs conditions propres. Elles ne remplacent pas cette validation.
+Qwen3 4B → 8B, à protocole identique sur les 225 essais du pilote. LLM seul 10/75 → 20/75, RAG 5/75 → 22/75, agent 8/75 → 25/75. La latence médiane tous modes passe de 4,9 à 7,4 s. Cette mesure porte sur les tâches et graines retenues.
+
+Sur ce pilote, privilégier le RAG en un coup pour consulter la documentation. Il obtient 29,3 % au pass@1 en 6,98 s de latence médiane. Utiliser l’agent pour inspecter les signatures ou tester du code. Le pass@1 de l’agent est de 33,3 % en 8,69 s. Le pass@5 est de 40,0 % pour le RAG et de 40,0 % pour l’agent.
+
+Contrôler les sources et les résultats avant utilisation. Les mesures reposent sur un jeu pilote, sans validation humaine des questions et des tests. La revue technique assistée par IA et les contrôles défensifs synthétiques ont leurs limites décrites dans le dépôt.
 
 ## 9. Reproductibilité
 
