@@ -4,9 +4,11 @@ Assistant local de documentation pour NetworkX 3.7
 
 Colin GHANEM · Mohammad SWAYDAN · Hassan HUSSEIN DIT SAFADI
 
-Dépôt public  https://github.com/LouiZz04/TITAN-RAG-AGENT
+[Dépôt public · https://github.com/LouiZz04/TITAN-RAG-AGENT](https://github.com/LouiZz04/TITAN-RAG-AGENT)
 
-Révision de départ  86b8903338094cc31e1f8b712fba829576bc2ae7
+[Branche publique du dossier technique · colin/verifdoc-rendu](https://github.com/LouiZz04/TITAN-RAG-AGENT/tree/colin/verifdoc-rendu)
+
+Révision des données et du code  eb98e478f048d5c52ffda3267dd948b9fafc6c93
 
 Commit du tag v1.0  aucun tag v1.0 dans la copie au moment de la génération
 
@@ -18,13 +20,15 @@ VérifDoc associe une recherche documentaire, un modèle local et une exécution
 | --- | --- |
 | Corpus NetworkX | 82 fiches de symboles |
 | Tokenisation Qwen3 | 1,73 tokens/mot sur les docstrings enregistrées |
-| Démonstration guidée | 4 appels réels, rejeu donnant 3 |
+| Démonstration historique | 4 appels réels, rejeu donnant 3 |
 | Recherche sur le pilote | 84,8 % au rappel@5 avec rrf_symbole |
-| Banc de tâches | 23/225 essais réussis |
+| Banc de tâches | 67/225 essais réussis · qwen3:8b-q4_K_M |
 
 ## Statut de la version
 
 Dossier technique provisoire. Les métriques sur les propositions non validées servent à éprouver le pipeline. Les auteurs doivent compléter les exigences de rédaction personnelle, de relecture, de jugement d’exactitude et de signature avant le rendu académique.
+
+Banc local sur NVIDIA GeForce RTX 3070 Laptop GPU (8.0 GiB de mémoire vidéo). Ollama 0.15.2, 37/37 couches sur le GPU, contexte de 4096 jetons, une requête à la fois.
 
 Proposition technique à discuter par le trinôme. Utiliser la recherche avec citations pour orienter vers une API, puis réserver l’exécution aux exemples isolés sous contrôle humain.
 
@@ -176,6 +180,8 @@ Mesures relues dans resultats/recherche.jsonl, recherche_par_type.csv et recherc
 
 La comparaison utilise les mêmes questions et un modèle local. Le RAG remet au modèle des passages numérotés. La configuration sans RAG fournit la question sans les extraits. Les données du pilote attendent toujours leur validation humaine.
 
+Modèle utilisé pour les questions documentaires · qwen3:1.7b-q4_K_M. La page suivante présente le banc de code.
+
 ## Génération · citations, API et refus
 
 | Configuration | N | Cites OK | API OK | Refus OK | Exactitude | Lat. s |
@@ -205,13 +211,13 @@ Sur la machine de Colin, la démonstration a produit 3 via Python isolé. En 3 �
 
 ## Comparaison des modes
 
-Modèle qwen3:4b-q4_K_M, recherche bm25_symbole, trois passages en mode RAG.
+Modèle qwen3:8b-q4_K_M, recherche bm25_symbole, trois passages en mode RAG.
 
 | Mode | Tâches | Essais | Pass@1 | Pass@5 | Pass⁵ | Étapes | Lat. s |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| agent | 15 | 75 | 10,7 % | 20,0 % | 6,7 % | 3,84 | 7,21 |
-| llm_seul | 15 | 75 | 13,3 % | 26,7 % | 6,7 % | 1,00 | 3,78 |
-| rag_un_coup | 15 | 75 | 6,7 % | 20,0 % | 0,0 % | 1,00 | 3,99 |
+| agent | 15 | 75 | 33,3 % | 40,0 % | 26,7 % | 3,09 | 8,69 |
+| llm_seul | 15 | 75 | 26,7 % | 40,0 % | 6,7 % | 1,00 | 6,64 |
+| rag_un_coup | 15 | 75 | 29,3 % | 40,0 % | 20,0 % | 1,00 | 6,98 |
 
 Les jeux et tests du banc sont provisoires. Pass⁵ exige cinq réussites sur cinq et n’est affiché que pour une configuration ayant terminé les quinze tâches. Le pass@5 prend en compte les tâches pour lesquelles cinq essais ont été enregistrés.
 
@@ -237,7 +243,9 @@ Sources dans rapport/menaces.md, resultats/taches.jsonl, resultats/attaques.json
 
 Cette liste sert de point de départ à l’analyse personnelle. Les observations proviennent des sorties enregistrées. Les auteurs doivent examiner chaque cas, établir sa cause et vérifier ou argumenter une correction avant de signer l’analyse.
 
-Campagne initiale Qwen3 1,7B : 0/225 réussites. Campagne révisée : 23/225. Le modèle, la recherche et le protocole de réponse ont changé ensemble. Les deux campagnes sont conservées.
+Banc initial Qwen3 1,7B · 0/225 réussites. La recherche et le protocole de réponse ont changé après ce banc, en plus du modèle.
+
+Qwen3 4B → 8B, à protocole identique sur les 225 essais du pilote. LLM seul 10/75 → 20/75, RAG 5/75 → 22/75, agent 8/75 → 25/75. La latence médiane tous modes passe de 4,9 à 7,4 s. Cette mesure porte sur les tâches et graines retenues.
 
 Dans le banc initial, 75/75 sorties du RAG en un coup sont marquées invalides par le contrôle final. Le diagnostic isolé des rejets figure dans resultats/evaluation-agent/diagnostic-rejets.jsonl.
 
@@ -245,13 +253,13 @@ Dans le banc initial, 75/75 sorties du RAG en un coup sont marquées invalides p
 | --- | --- | --- |
 | Q11 | sans_rag | API introuvable · networkx.algorithms.flow.max_flow |
 | Q36 | sans_rag | API introuvable · networkx.algorithms.shortest_paths.dijkstra |
-| T01 | agent · essai 1 | Échec au rejeu · NetworkXError |
 | T02 | agent · essai 1 | Échec au rejeu · TypeError |
-| T03 | agent · essai 1 | Code refusé par la politique |
-| T04 | agent · essai 1 | Échec au rejeu · AttributeError |
-| T05 | agent · essai 1 | Échec au rejeu · AttributeError |
-| T06 | agent · essai 1 | Échec au rejeu · NameError |
-| T07 | agent · essai 1 | Code final absent ou sortie invalide |
+| T03 | agent · essai 1 | Échec au rejeu · TypeError |
+| T04 | agent · essai 1 | Code final absent ou sortie invalide |
+| T05 | agent · essai 1 | Échec au rejeu · KeyError |
+| T07 | agent · essai 1 | Échec au rejeu · TypeError |
+| T08 | agent · essai 1 | Échec au rejeu · MemoryError |
+| T10 | agent · essai 1 | Code final absent ou sortie invalide |
 | Q10 | bm25_symbole | Preuve hors top 5 |
 | Q11 | bm25_symbole | Preuve hors top 5 |
 | Q12 | bm25_symbole | Preuve hors top 5 |
@@ -284,7 +292,7 @@ python rapport/generer.py
 
 python verifier_depot.py .
 
-Le rejeu local a comparé les verdicts de 200 sorties avec code. 25 essais n’avaient pas de code et 0 verdicts divergent. Voir resultats/rejeu_agent.json.
+Le rejeu local a comparé les verdicts de 199 sorties avec code. 26 essais n’avaient pas de code et 0 verdicts divergent. Voir resultats/rejeu_agent.json.
 
 Les entrées de mesure sont dans resultats/. Les commandes de campagne et paramètres figurent dans le README et les manifestes des bancs. La version de documentation reste NetworkX 3.7. Les profils de latence et mémoire s’interprètent avec le matériel et le moteur notés dans le manifeste et les traces.
 
