@@ -504,6 +504,9 @@ def build_report(revision, tag):
         p.paragraph("Adaptation LoRA à documenter après entraînement et comparaison sur les 30 cas de test.", small=True)
     p.paragraph("Mesures relues dans resultats/quantification.jsonl, lora_metrics.json et format.jsonl. "
                 "Le contrôle des symboles du tableau requiert NetworkX 3.7 installé.", small=True)
+    if (ROOT / "resultats/revue-technique-lora.md").is_file():
+        p.paragraph("Sur 30 cibles LoRA examinées, la revue assistée par IA relève une réponse "
+                    "incorrecte et cinq formulations à préciser. Voir resultats/revue-technique-lora.md.", small=True)
     pages.append(p)
 
     p = Page(5, "Séance 3  /  Recherche documentaire", "5. RAG · recherche")
@@ -564,7 +567,6 @@ def build_report(revision, tag):
         p.paragraph("Modèle utilisé pour les questions documentaires · " + ", ".join(generation_models)
                     + ". La page suivante présente le banc de code.", small=True)
     gen_table, gen_detail = [], []
-    invented_cases = []
     for config, sample in group(generations, "config").items():
         cites = [(c.strip(), {x["id"] for x in r.get("passages_fournis", [])})
                  for r in sample for match in re.findall(r"\[([^\[\]]+)\]", r.get("reponse", ""))
@@ -575,8 +577,6 @@ def build_report(revision, tag):
             given = set(symboles_cites(questions.get(r["qid"], {}).get("question", ""), "networkx"))
             found = [s for s in symboles_cites(text, "networkx") if s not in given]
             content_symbols.extend(found)
-            if networkx_ready():
-                invented_cases.extend((r["qid"], config, s) for s in found if not symbole_existe(s))
         impossible = [r for r in sample if r["qid"] in questions and not questions[r["qid"]].get("preuves")]
         human = [r["exacte"] for r in sample if r.get("exacte") is not None]
         latencies = sorted(r["latence_s"] for r in sample if r.get("latence_s") is not None)
@@ -612,6 +612,10 @@ def build_report(revision, tag):
                 "Un tiret indique un dénominateur nul.")
     p.paragraph("Mesures relues dans resultats/generation.jsonl. Les annotations humaines sont à "
                 "reporter dans le champ exacte après examen des réponses.", small=True)
+    if (ROOT / "resultats/revue-technique-generation.md").is_file():
+        p.paragraph("Revue assistée par IA des 80 réponses Qwen3 1,7B. Le contenu est jugé exact dans "
+                    "6/40 cas sans RAG et 20/40 avec RAG. Les deux modes formulent un refus explicite "
+                    "pour 2/7 API absentes. Voir resultats/revue-technique-generation.md.", small=True)
     pages.append(p)
 
     p = Page(7, "Séance 4  /  Exécution et confinement", "6. Agent et sécurité")
@@ -671,10 +675,24 @@ def build_report(revision, tag):
                 small=True)
     pages.append(p)
 
-    p = Page(8, "Revues à effectuer par le trinôme", "7. Analyse d’erreurs")
-    p.paragraph("Cette liste sert de point de départ à l’analyse personnelle. Les observations proviennent "
-                "des sorties enregistrées. Les auteurs doivent examiner chaque cas, établir sa cause et "
-                "vérifier ou argumenter une correction avant de signer l’analyse.")
+    p = Page(8, "Diagnostic des essais enregistrés", "7. Analyse d’erreurs")
+    p.paragraph("Analyse technique assistée par IA. Les observations sont liées aux sorties réelles. "
+                "Les corrections sont proposées pour chaque cas. Le rejeu des références contrôle "
+                "les assertions disponibles sur le jeu pilote.", small=True)
+    failures = {(row["tid"], row["config"], row["essai"])
+                for row in task_results if row.get("reussi") is False}
+    analyses = rows("resultats/analyse-technique-8b.jsonl")
+    labels = {"llm_seul": "LLM seul", "rag_un_coup": "RAG", "agent": "Agent"}
+    if agent_manifest.get("model") == "qwen3:8b-q4_K_M" and analyses:
+        p.table(["Tâche", "Mode · essai", "Cause observée", "Correction proposée"],
+                [(a["tid"], f'{labels[a["config"]]} · {a["essai"]}', a["observation"], a["correction"])
+                 for a in analyses if (a["tid"], a["config"], a["essai"]) in failures], [48, 77, 172, 206])
+    p.paragraph("Sources des cas et corrections dans resultats/analyse-technique-8b.jsonl. "
+                "Les trois clés identifient les essais et leurs traces dans resultats/taches.jsonl.", small=True)
+    pages.append(p)
+
+    p = Page(9, "Conditions d’utilisation  /  Rendu", "De la mesure à la remise")
+    p.title("8. Recommandation et limites")
     if historical_agent and agent_manifest and agent_manifest.get("protocole") != historical_manifest.get("protocole"):
         before = sum(r.get("reussi") is True for r in historical_agent)
         p.paragraph(f"Banc initial Qwen3 1,7B · {before}/{len(historical_agent)} réussites. La recherche et le "
@@ -691,65 +709,21 @@ def build_report(revision, tag):
                     + ", ".join(counts)
                     + f". La latence médiane tous modes passe de {latencies[0]} à {latencies[1]} s. "
                     "Cette mesure porte sur les tâches et graines retenues.", small=True)
-    one_shot_rag = [r for r in historical_agent if r["config"] == "rag_un_coup"]
-    if one_shot_rag:
-        rejected = sum(r.get("agent_status") == "invalid_final" for r in one_shot_rag)
-        p.paragraph(f"Dans le banc initial, {rejected}/{len(one_shot_rag)} sorties du RAG en un coup sont "
-                    "marquées invalides par le contrôle final. Le diagnostic isolé des rejets figure dans "
-                    "resultats/evaluation-agent/diagnostic-rejets.jsonl.", small=True)
-    errors = [(qid, conf, f"API introuvable · {symbol}") for qid, conf, symbol in invented_cases[:2]]
-    inspected = set()
-    for config, sample in group(task_results, "config").items():
-        for row in sample:
-            if row.get("reussi") or len(errors) >= 9:
-                continue
-            key = (config, row["tid"])
-            if key in inspected:
-                continue
-            inspected.add(key)
-            verification = row.get("verification")
-            status = verification.get("status") if isinstance(verification, dict) else verification
-            status = status or row.get("agent_status", "")
-            stderr = verification.get("stderr", "") if isinstance(verification, dict) else ""
-            failure = re.search(r"^(?:[\w.]+\.)?([A-Z][\w]*(?:Error|Exception|Exceeded|NoPath|NotFound))(?::|$)",
-                                stderr.splitlines()[-1] if stderr.strip() else "")
-            observed = {
-                "execution_error": "Échec au rejeu",
-                "no_code": "Code final absent ou sortie invalide",
-                "timeout": "Durée limite atteinte",
-                "policy_rejected": "Code refusé par la politique",
-            }.get(status, str(status or "Échec au rejeu"))
-            if failure:
-                observed += f" · {failure.group(1)}"
-            errors.append((row["tid"], f"{config} · essai {row.get('essai', '—')}", observed))
-    for item in retrieval:
-        rank = first_rank(item, questions)
-        if rank is not None and (rank == 0 or rank > 5):
-            key = ("recherche", item["qid"])
-            if key not in inspected and len(errors) < 14:
-                inspected.add(key)
-                errors.append((item["qid"], item["config"], "Preuve hors top 5"))
-    for num, obs in ((1, "Réponse finale hors JSON"), (2, "Appel outil invalide et code incomplet"),
-                     (3, "Citation absente après correction")):
-        path = ROOT / f"resultats/hassan/demo-qwen3-essai{num}-summary.json"
-        if path.is_file() and len(errors) < 17:
-            errors.append((f"Démo {num}", "Agent guidé historique", obs))
-    p.table(["Cas", "Configuration", "Observation à examiner"], errors, [74, 205, 224])
-    p.paragraph(f"Cas extraits de {task_path}, resultats/recherche.jsonl ou de son pilote et "
-                "les traces historiques sous resultats/hassan/. Une observation répétée n’établit "
-                "pas à elle seule une cause. L’analyse signée doit indiquer la correction et sa preuve.", small=True)
-    pages.append(p)
-
-    p = Page(9, "Conditions d’utilisation  /  Rendu", "De la mesure à la remise")
-    p.title("8. Recommandation et limites")
-    p.paragraph("Proposition de configuration pour discussion par le trinôme. Utiliser la recherche "
-                "documentaire pour présenter des passages vérifiables et autoriser l’exécution uniquement "
-                "dans le bac à sable, sur des exemples bornés. Si une réponse n’a pas de preuve dans le "
-                "périmètre, renvoyer le cas vers la documentation ou un humain.")
-    p.paragraph("La comparaison complète nécessite un jeu admissible, des tests écrits par leurs "
-                "auteurs, des réponses jugées par les membres et l’analyse d’au moins quinze échecs. "
-                "Les mesures pilotes et la démonstration attestent du fonctionnement observé dans leurs "
-                "conditions propres. Elles ne remplacent pas cette validation.")
+    metrics = {config: task_metrics(sample) for config, sample in group(task_results, "config").items()}
+    if {"agent", "rag_un_coup"} <= metrics.keys():
+        _, _, agent_p1, agent_p5, _ = metrics["agent"]
+        _, _, rag_p1, rag_p5, _ = metrics["rag_un_coup"]
+        medians = {config: median(r["latence_s"] for r in sample)
+                   for config, sample in group(task_results, "config").items()}
+        p.paragraph(f"Sur ce pilote, privilégier le RAG en un coup pour consulter la documentation. "
+                    f"Il obtient {pct(rag_p1)} au pass@1 en {nfmt(medians['rag_un_coup'])} s de latence "
+                    f"médiane. Utiliser l’agent pour inspecter les signatures ou tester du code. "
+                    f"Le pass@1 de l’agent est de {pct(agent_p1)} en {nfmt(medians['agent'])} s. "
+                    f"Le pass@5 est de {pct(rag_p5)} pour le RAG et de {pct(agent_p5)} pour l’agent.")
+    p.paragraph("Contrôler les sources et les résultats avant utilisation. Les mesures reposent sur un "
+                "jeu pilote, sans validation humaine des questions et des tests. La revue technique "
+                "assistée par IA et les contrôles défensifs synthétiques ont leurs limites décrites "
+                "dans le dépôt.")
     p.title("9. Reproductibilité")
     p.paragraph("Exécuter les commandes depuis la racine du dépôt avec les dépendances décrites dans le "
                 "README. La reproduction rapide relit les résultats conservés. Le générateur du rapport "

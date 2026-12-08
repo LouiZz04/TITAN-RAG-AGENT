@@ -21,3 +21,5 @@ Le 8 décembre, Codex a repris les mesures locales, ajouté les étiquettes cour
 Codex a aussi aidé à diagnostiquer les échecs du premier banc de code et à corriger le budget de sortie de l'outil de recherche et la finalisation. Le banc révisé utilise Qwen3 4B en local. Les deux campagnes et leurs protocoles sont conservés. Les tests de tâches du pilote sont restés identiques pendant la comparaison.
 
 Codex a aidé à mesurer Qwen3 8B sur le même jeu de tâches, à vérifier ses traces et à intégrer les mesures au rapport. Le passage au 8B concerne l'assistant et le banc de code. Les mesures d'autres lots gardent leur provenance et leurs modèles d'origine.
+
+Codex a examiné 15 échecs du banc de code 8B, 80 réponses documentaires du banc 1,7B et 30 cibles LoRA. Les diagnostics, la recommandation technique et les deux revues sont identifiés comme assistés par IA. Les verdicts et signatures des membres restent dans leurs champs dédiés.

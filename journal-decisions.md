@@ -63,3 +63,7 @@ Conserver la campagne Qwen3 1,7B et ses rejets. Les premières traces de vérifi
 ## 2026-12-08 · Comparaison appariée Qwen3 4B et 8B
 
 Le 8B quantifié Q4_K_M tient sur la RTX 3070 Laptop (8 Gio) avec un contexte de 4 096 jetons. Étendre l'essai exploratoire sur une graine à cinq graines. Garder les 45 lignes et traces existantes après vérification de leur manifeste, puis lancer les quatre graines restantes avec les mêmes tests, prompts, paramètres et configuration de recherche que le 4B. Conserver les deux campagnes complètes séparément. Traiter le premier essai comme un choix de configuration assisté par les données pilotes.
+
+## 2026-12-08 · Audit technique postérieur aux mesures
+
+Relier un échec Qwen3 8B par tâche aux essais et à leurs traces. Vérifier les 15 solutions de référence dans le bac à sable, examiner les réponses documentaires archivées et signaler les erreurs ou ambiguïtés des cibles LoRA. Consigner séparément les observations et recommandations assistées par IA.

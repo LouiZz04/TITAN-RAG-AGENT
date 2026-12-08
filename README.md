@@ -143,6 +143,11 @@ changements de classement documentaire, de citations et de boucle agent qui
 ont été introduits pour le 4B. La comparaison appariée 4B–8B conserve ces
 réglages et permet d'évaluer le changement de modèle sur le jeu pilote.
 
+La revue technique assistée par IA documente [15 échecs du banc 8B](resultats/analyse-technique-8b.jsonl),
+[80 réponses documentaires](resultats/revue-technique-generation.md) et
+[30 cibles LoRA](resultats/revue-technique-lora.md). Le [rapport PDF](rapport/rapport.pdf)
+en résume les résultats et précise les validations académiques encore manquantes.
+
 ## Documentation du kit VérifDoc
 
 Un assistant de documentation de bibliothèque Python qui **prouve** ce qu'il affirme : il cite la documentation,

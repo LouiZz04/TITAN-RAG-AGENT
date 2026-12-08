@@ -1,0 +1,15 @@
+{"tid":"T01","config":"rag_un_coup","essai":1,"observation":"Renvoie le chemin à la place du coût (indice 1).","correction":"Utiliser dijkstra_path_length avec weight='cout'."}
+{"tid":"T02","config":"llm_seul","essai":1,"observation":"Appelle dijkstra_path_length sans cible.","correction":"Utiliser single_source_dijkstra_path_length avec cutoff=budget et weight='cout'."}
+{"tid":"T03","config":"agent","essai":1,"observation":"Traite le couple de maximum_flow comme un dictionnaire.","correction":"Utiliser minimum_cut_value avec capacity='limite'."}
+{"tid":"T04","config":"llm_seul","essai":1,"observation":"JSON coupé à la limite observée de 640 jetons.","correction":"Réduire les commentaires du code ou tester un budget de sortie supérieur."}
+{"tid":"T05","config":"agent","essai":1,"observation":"Indice de multigraphe appliqué à l’arc du DiGraph.","correction":"Conserver le DiGraph et calculer le coût avec cost_of_flow, weight='cout'."}
+{"tid":"T06","config":"llm_seul","essai":1,"observation":"Importe un symbole bellman_ford absent du module.","correction":"Utiliser bellman_ford_path avec weight='poids'."}
+{"tid":"T07","config":"rag_un_coup","essai":1,"observation":"Importe le symbole inexistant edmonds_karp_max_flow.","correction":"Utiliser maximum_flow_value avec capacity='debit' et traiter NetworkXUnbounded."}
+{"tid":"T08","config":"llm_seul","essai":1,"observation":"La reconstruction revient au départ plutôt que de fermer le cycle.","correction":"Utiliser find_negative_cycle avec weight='poids' et gérer l’absence de cycle."}
+{"tid":"T09","config":"rag_un_coup","essai":3,"observation":"Appelle reconstruct_path, absent du module weighted.","correction":"Utiliser le couple distance et chemin de multi_source_dijkstra, weight='temps'."}
+{"tid":"T10","config":"llm_seul","essai":1,"observation":"Passe un dict à demand, qui désigne un nom d’attribut.","correction":"Calculer d’abord le flot maximal de coût minimal avec max_flow_min_cost."}
+{"tid":"T11","config":"rag_un_coup","essai":1,"observation":"Compare une liste de prédécesseurs à un entier.","correction":"Utiliser single_source_shortest_path_length avec cutoff=limite."}
+{"tid":"T12","config":"llm_seul","essai":1,"observation":"Donne des clés de taille deux à un MultiGraph.","correction":"Appeler dijkstra_path_length sur le graphe original, weight='cout'."}
+{"tid":"T13","config":"agent","essai":1,"observation":"Attend trois valeurs de minimum_cut, qui en renvoie deux.","correction":"Décomposer le retour en valeur, puis en partition (S, T)."}
+{"tid":"T14","config":"rag_un_coup","essai":1,"observation":"Lit weight à la place de l’attribut temps.","correction":"Utiliser multi_source_dijkstra_path_length avec weight='temps'."}
+{"tid":"T15","config":"agent","essai":1,"observation":"Décompose des clés de nœud du dictionnaire comme des arcs.","correction":"Utiliser cost_of_flow et traiter NetworkXUnfeasible, en laissant remonter NetworkXUnbounded."}
